@@ -528,6 +528,8 @@ namespace ShareX
                     return false;
                 }
 
+                StartHistoryOCR();
+
                 if (!DoFileJobs())
                 {
                     return false;
@@ -588,13 +590,6 @@ namespace ShareX
 
             if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.AnnotateImage))
             {
-                // The editor blocks the task until it closes, so copy the capture now and let the user paste it without having to edit it.
-                if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.CopyImageToClipboard))
-                {
-                    ClipboardHelpers.CopyImage(Image, Info.FileName);
-                    DebugHelper.WriteLine("Image copied to clipboard before opening the image editor.");
-                }
-
                 Image = TaskHelpers.AnnotateImage(Image, null, Info.TaskSettings, true);
 
                 if (Image == null)
@@ -660,11 +655,24 @@ namespace ShareX
                     bool imageSaved;
                     do
                     {
+                        // List every image format, with the one from the task settings selected.
                         string selectedPath = FileDialogHelpers.SaveFile(
                             Strings.UploadTask_DoAfterCaptureJobs_Choose_a_folder_to_save + " " + Path.GetFileName(Info.FileName),
-                            string.Format("*{0}|*{0}|{1}|*.*", Path.GetExtension(Info.FileName), Strings.WorkerTask_AllFilesFilter),
-                            Info.FileName, initialDirectory, Path.GetExtension(Info.FileName).TrimStart('.'));
+                            SkiaImageHelpers.SaveImageFilter + "|" + Strings.WorkerTask_AllFilesFilter + "|*.*",
+                            Info.FileName, initialDirectory, Path.GetExtension(Info.FileName).TrimStart('.'),
+                            SkiaImageHelpers.GetSaveImageFilterIndex(imageData.ImageFormat));
                         if (string.IsNullOrEmpty(selectedPath)) break;
+
+                        // If another format was picked, encode the image in that format. Later steps, such as
+                        // uploading, then use the same data as the saved file.
+                        if (SkiaImageHelpers.TryGetImageFormat(selectedPath, out EImageFormat selectedFormat) && selectedFormat != imageData.ImageFormat)
+                        {
+                            imageData.ImageStream.Dispose();
+                            imageData.ImageStream = TaskHelpers.SaveImageAsStream(Image, selectedFormat, Info.TaskSettings);
+                            imageData.ImageFormat = selectedFormat;
+                            Data = imageData.ImageStream;
+                        }
+
                         Info.FilePath = selectedPath;
                         HelpersOptions.LastSaveDirectory = Path.GetDirectoryName(Info.FilePath);
                         imageSaved = imageData.Write(Info.FilePath);
@@ -1092,6 +1100,16 @@ namespace ShareX
             if (Image != null && Info.DataType == EDataType.Image)
             {
                 TaskHelpers.OCRImage(Image, Info.TaskSettings).GetAwaiter().GetResult();
+            }
+        }
+
+        // Runs beside saving and uploading on a copy of the final image, since the task disposes its image when it finishes.
+        private void StartHistoryOCR()
+        {
+            if (Image != null && Info.DataType == EDataType.Image && ApplicationState.Settings.HistorySaveTasks &&
+                ApplicationState.Settings.HistorySaveOCRText)
+            {
+                Info.HistoryOCRTask = TaskHelpers.RecognizeTextForHistoryAsync(Image.Copy());
             }
         }
 

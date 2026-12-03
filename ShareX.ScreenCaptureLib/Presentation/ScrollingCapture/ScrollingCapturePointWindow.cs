@@ -17,7 +17,7 @@ namespace ShareX.ScreenCaptureLib;
 // remains live, and hit testing / UI Automation sees its real controls.
 internal sealed class ScrollingCapturePointWindow : Avalonia.Controls.Window
 {
-    public static async Task<ScrollingCaptureTarget> SelectAsync(ScrollingCaptureDirection direction)
+    public static async Task<ScrollingCaptureTarget> SelectAsync(ScrollingCaptureDirection direction, bool activeMonitorMode)
     {
         var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         DrawingPoint? clicked = null;
@@ -41,8 +41,8 @@ internal sealed class ScrollingCapturePointWindow : Avalonia.Controls.Window
                 }
             }
         };
-        var screen = Screen.FromPoint(CaptureHelpers.GetCursorPosition()).WorkingArea;
-        hint.Position = new PixelPoint(screen.Left + 20, screen.Top + 20);
+        var screen = Screen.FromPoint(CaptureHelpers.GetCursorPosition());
+        hint.Position = new PixelPoint(screen.WorkingArea.Left + 20, screen.WorkingArea.Top + 20);
         hint.Closed += (_, _) => cancelled.TrySetResult(true);
         using var keyboard = new KeyboardHook();
         keyboard.KeyDown += (_, e) =>
@@ -82,9 +82,11 @@ internal sealed class ScrollingCapturePointWindow : Avalonia.Controls.Window
         IntPtr hook = NativeMethods.SetWindowsHookEx(14, mouseCallback,
             NativeMethods.GetModuleHandle(process.MainModule.ModuleName), 0);
         if (hook == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+        bool cursorClipped = false;
         try
         {
             hint.Show();
+            cursorClipped = activeMonitorMode && NativeMethods.ClipCursor(new RECT(screen.Bounds));
             // Exclude our overlays, not every window in the ShareX process.
             // Otherwise ShareX's own scroll panels can never be selected.
             bool IsOverlay(IntPtr root) => root == hint.TryGetPlatformHandle()?.Handle ||
@@ -137,6 +139,7 @@ internal sealed class ScrollingCapturePointWindow : Avalonia.Controls.Window
         finally
         {
             NativeMethods.UnhookWindowsHookEx(hook);
+            if (cursorClipped) NativeMethods.ClipCursor(IntPtr.Zero);
             GC.KeepAlive(mouseCallback);
             frame?.Close();
             hint.Close();

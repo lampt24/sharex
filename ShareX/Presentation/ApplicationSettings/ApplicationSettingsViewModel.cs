@@ -25,7 +25,6 @@
 
 #nullable enable
 
-using Avalonia.Platform;
 using Avalonia.Threading;
 using ShareX.AvaloniaUI.Controls;
 using ShareX.AvaloniaUI.Theming;
@@ -37,11 +36,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Drawing;
-using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 using AvaloniaColor = Avalonia.Media.Color;
 using Image = SkiaSharp.SKBitmap;
 using MessageBox = ShareX.AvaloniaUI.MessageBox;
@@ -85,6 +82,7 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
     public IReadOnlyList<EnumOption<UpdateChannel>> UpdateChannelOptions { get; } = CreateEnumOptions<UpdateChannel>();
     public IReadOnlyList<EnumOption<TaskViewMode>> TaskViewModeOptions { get; } = CreateEnumOptions<TaskViewMode>();
     public IReadOnlyList<EnumOption<ImagePreviewVisibility>> ImagePreviewOptions { get; } = CreateEnumOptions<ImagePreviewVisibility>();
+    public IReadOnlyList<EnumOption<ImagePreviewLocation>> ImagePreviewLocationOptions { get; } = CreateEnumOptions<ImagePreviewLocation>();
     public IReadOnlyList<EnumOption<ThumbnailTitleLocation>> ThumbnailTitleLocationOptions { get; } = CreateEnumOptions<ThumbnailTitleLocation>();
     public IReadOnlyList<EnumOption<ThumbnailViewClickAction>> ThumbnailClickActionOptions { get; } = CreateEnumOptions<ThumbnailViewClickAction>();
     public IReadOnlyList<EnumOption<ProxyMethod>> ProxyMethodOptions { get; } = CreateEnumOptions<ProxyMethod>();
@@ -258,6 +256,12 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
     }
 
     public bool CanEditTheme => !UseSystemTheme;
+
+    public bool AlwaysExpandScrollBars
+    {
+        get => Settings.ThemeOptions.AlwaysExpandScrollBars;
+        set => SetSetting(Settings.ThemeOptions.AlwaysExpandScrollBars, value, x => Settings.ThemeOptions.AlwaysExpandScrollBars = x);
+    }
 
     public bool CompactMode
     {
@@ -641,6 +645,12 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
         set { if (value != null) SetSetting(Settings.ImagePreview, value.Value, x => Settings.ImagePreview = x); }
     }
 
+    public EnumOption<ImagePreviewLocation>? SelectedImagePreviewLocation
+    {
+        get => Find(ImagePreviewLocationOptions, Settings.ImagePreviewLocation);
+        set { if (value != null) SetSetting(Settings.ImagePreviewLocation, value.Value, x => Settings.ImagePreviewLocation = x); }
+    }
+
     public bool ShowThumbnailTitle { get => Settings.ShowThumbnailTitle; set => SetSetting(Settings.ShowThumbnailTitle, value, x => Settings.ShowThumbnailTitle = x); }
 
     public EnumOption<ThumbnailTitleLocation>? SelectedThumbnailTitleLocation
@@ -693,6 +703,7 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
 
     public bool HistorySaveTasks { get => Settings.HistorySaveTasks; set => SetSetting(Settings.HistorySaveTasks, value, x => Settings.HistorySaveTasks = x); }
     public bool HistoryCheckURL { get => Settings.HistoryCheckURL; set => SetSetting(Settings.HistoryCheckURL, value, x => Settings.HistoryCheckURL = x); }
+    public bool HistorySaveOCRText { get => Settings.HistorySaveOCRText; set => SetSetting(Settings.HistorySaveOCRText, value, x => Settings.HistorySaveOCRText = x); }
     public bool RecentTasksSave { get => Settings.RecentTasksSave; set => SetSetting(Settings.RecentTasksSave, value, x => Settings.RecentTasksSave = x); }
     public decimal RecentTasksMaxCount { get => Settings.RecentTasksMaxCount; set => SetSetting(Settings.RecentTasksMaxCount, decimal.ToInt32(value), x => Settings.RecentTasksMaxCount = x); }
     public bool RecentTasksShowInMainWindow { get => Settings.RecentTasksShowInMainWindow; set => SetSetting(Settings.RecentTasksShowInMainWindow, value, x => Settings.RecentTasksShowInMainWindow = x); }
@@ -724,13 +735,6 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
             if (value == null || !SetSetting(Settings.ProxySettings.ProxyMethod, value.Value, x => Settings.ProxySettings.ProxyMethod = x))
             {
                 return;
-            }
-
-            if (value.Value == ProxyMethod.Automatic)
-            {
-                Settings.ProxySettings.IsValidProxy();
-                OnPropertyChanged(nameof(ProxyHost));
-                OnPropertyChanged(nameof(ProxyPort));
             }
 
             OnPropertyChanged(nameof(ProxyCredentialsEnabled));
@@ -1199,22 +1203,9 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
             .Select(x => new LanguageOption(
                 x,
                 x.GetLocalizedDescription(),
-                LoadLanguageFlag(x),
+                LanguageFlags.Get(x),
                 x == SupportedLanguage.Automatic ? AppIcons.Language : null))
             .ToArray();
-
-    private static AvaloniaBitmap? LoadLanguageFlag(SupportedLanguage language)
-    {
-        if (language == SupportedLanguage.Automatic)
-        {
-            return null;
-        }
-
-        string resourceName = LanguageHelper.GetCultureName(language).Split('-')[1].ToLowerInvariant();
-
-        using Stream stream = AssetLoader.Open(new Uri($"avares://ShareX/Resources/Flags/{resourceName}.png"));
-        return new AvaloniaBitmap(stream);
-    }
 
     private static LanguageOption? Find(IReadOnlyList<LanguageOption> options, SupportedLanguage value) =>
         options.FirstOrDefault(x => x.Value == value);
@@ -1269,10 +1260,6 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
         }
 
         _disposed = true;
-        foreach (LanguageOption language in LanguageOptions)
-        {
-            language.Flag?.Dispose();
-        }
 
         if (!ApplicationLifecycle.IsClosing)
         {

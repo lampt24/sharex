@@ -777,6 +777,9 @@ Vill du ändå köra det?</value>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>Fäst på skärmen (från skärmen)</value>
   </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>Pixelredigerare</value>
+  </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>Ta bild av hela skärmen</value>
   </data>
@@ -875,6 +878,12 @@ Vill du ändå köra det?</value>
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>Bildfiler</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>Nederkant</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>Sidan</value>
   </data>
   <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
     <value>Automatisk</value>
@@ -1095,6 +1104,9 @@ Vill du ändå köra det?</value>
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>Ta bild av senaste området</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>Ta bild av markerat område</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>Gör ingenting</value>
   </data>
@@ -1106,6 +1118,12 @@ Vill du ändå köra det?</value>
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>Byt verktygstyp</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>Ändra storlek på förstoringsglaset</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>Zooma förstoringsglaset</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>Dator</value>
@@ -1314,6 +1332,12 @@ Vill du ändå köra det?</value>
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>Ladda upp fil</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>Aktiv bildskärm</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>Primär bildskärm</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1343,9 +1367,6 @@ Vill du ändå köra det?</value>
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google Lens</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>Utveckling</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>Förhandsversion</value>

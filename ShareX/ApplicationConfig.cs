@@ -42,7 +42,7 @@ namespace ShareX
         public bool ShowIconPackPrompt = true;
         public string FileUploadDefaultDirectory = "";
         public int NameParserAutoIncrementNumber = 0;
-        public List<QuickTaskInfo> QuickTaskPresets = QuickTaskInfo.DefaultPresets;
+        public List<QuickTaskInfo> QuickTaskPresets = QuickTaskInfo.GetDefaultPresets();
 
         // Main window
         public bool FirstTimeMinimizeToTray = true;
@@ -111,7 +111,9 @@ namespace ShareX
         public bool ShowColumns = true;
         public List<int> TaskListViewColumnWidths = new List<int>();
         public ImagePreviewVisibility ImagePreview = ImagePreviewVisibility.Automatic;
+        public ImagePreviewLocation ImagePreviewLocation = ImagePreviewLocation.Side;
         public int ImagePreviewWidth = 300;
+        public int ImagePreviewHeight = 250;
 
         // Thumbnail view
         public bool ShowThumbnailTitle = true;
@@ -140,6 +142,8 @@ namespace ShareX
 
         public bool HistorySaveTasks = true;
         public bool HistoryCheckURL = false;
+        // Reads the text of each captured image in the background and stores it with the history item, so history search finds it.
+        public bool HistorySaveOCRText = false;
 
         public RecentTask[] RecentTasks = null;
         public bool RecentTasksSave = false;

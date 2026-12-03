@@ -36,25 +36,12 @@ namespace ShareX
 
         public override GitHubUpdateChecker CreateUpdateChecker()
         {
-            if (UpdateChannel == UpdateChannel.Dev)
+            return new GitHubUpdateChecker(UpdateOwner, UpdateRepo)
             {
-                return new GitHubUpdateChecker(UpdateOwner, UpdateRepo)
-                {
-                    IsDev = true,
-                    IncludePreRelease = true,
-                    IsPortable = StartupOptions.Portable,
-                    IgnoreRevision = true
-                };
-            }
-            else
-            {
-                return new GitHubUpdateChecker(UpdateOwner, UpdateRepo)
-                {
-                    IsPortable = StartupOptions.Portable,
-                    IncludePreRelease = UpdateChannel == UpdateChannel.PreRelease,
-                    IgnoreRevision = true
-                };
-            }
+                IsPortable = StartupOptions.Portable,
+                IncludePreRelease = UpdateChannel == UpdateChannel.PreRelease,
+                IgnoreRevision = true
+            };
         }
     }
 }

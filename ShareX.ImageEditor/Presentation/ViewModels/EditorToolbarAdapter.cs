@@ -237,6 +237,12 @@ public sealed class EditorToolbarAdapter : IAnnotationToolbarAdapter, IDisposabl
         set => _viewModel.SpeechBalloonTail = value;
     }
 
+    public bool SpeechBalloonAutoSize
+    {
+        get => _viewModel.SpeechBalloonAutoSize;
+        set => _viewModel.SpeechBalloonAutoSize = value;
+    }
+
     public bool EffectEllipse
     {
         get => _viewModel.EffectEllipse;
@@ -304,6 +310,8 @@ public sealed class EditorToolbarAdapter : IAnnotationToolbarAdapter, IDisposabl
     public bool ShowFreehandArrow => _viewModel.ShowFreehandArrow;
 
     public bool ShowSpeechBalloonTail => _viewModel.ShowSpeechBalloonTail;
+
+    public bool ShowSpeechBalloonAutoSize => _viewModel.ShowSpeechBalloonAutoSize;
 
     public bool ShowEffectEllipse => _viewModel.ShowEffectEllipse;
 
@@ -392,6 +400,14 @@ public sealed class EditorToolbarAdapter : IAnnotationToolbarAdapter, IDisposabl
     public ICommand NewImageCommand => _viewModel.NewImageCommand;
 
     public ICommand OpenImageCommand => _viewModel.OpenImageCommand;
+
+    public bool CanCaptureRegion => _viewModel.CanCaptureRegion;
+
+    public bool CanCaptureFullscreen => _viewModel.CanCaptureFullscreen;
+
+    public ICommand NewFromScreenshotRegionCommand => _viewModel.NewFromScreenshotRegionCommand;
+
+    public ICommand NewFromScreenshotFullscreenCommand => _viewModel.NewFromScreenshotFullscreenCommand;
 
     public ICommand OpenRecentImageCommand => _viewModel.OpenRecentImageCommand;
 

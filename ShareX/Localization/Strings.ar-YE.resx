@@ -331,6 +331,9 @@
   <data name="ApplicationSettingsWindow_AdvancedUpload" xml:space="preserve">
     <value>الرفع</value>
   </data>
+  <data name="ApplicationSettingsWindow_AlwaysExpandScrollBars" xml:space="preserve">
+    <value>إظهار أشرطة التمرير بعرضها الكامل دائمًا</value>
+  </data>
   <data name="ApplicationSettingsWindow_Application" xml:space="preserve">
     <value>التطبيق</value>
   </data>
@@ -427,6 +430,9 @@
   <data name="ApplicationSettingsWindow_Description" xml:space="preserve">
     <value>الوصف</value>
   </data>
+  <data name="ApplicationSettingsWindow_DescriptionCantBeEmpty" xml:space="preserve">
+    <value>لايمكن أن يكون الوصف فارغًا.</value>
+  </data>
   <data name="ApplicationSettingsWindow_DevMode" xml:space="preserve">
     <value>وضع المطور</value>
   </data>
@@ -505,6 +511,9 @@
   <data name="ApplicationSettingsWindow_Format" xml:space="preserve">
     <value>الصيغة</value>
   </data>
+  <data name="ApplicationSettingsWindow_FormatCantBeEmpty" xml:space="preserve">
+    <value>لايمكن أن تكون الصيغة فارغة.</value>
+  </data>
   <data name="ApplicationSettingsWindow_General" xml:space="preserve">
     <value>عام</value>
   </data>
@@ -531,6 +540,9 @@
   </data>
   <data name="ApplicationSettingsWindow_ImagePreviewLabel" xml:space="preserve">
     <value>ظهور معاينة الصورة:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLocationLabel" xml:space="preserve">
+    <value>موقع معاينة الصورة:</value>
   </data>
   <data name="ApplicationSettingsWindow_ImagePrintSettings" xml:space="preserve">
     <value>إعدادات طباعة الصورة...</value>
@@ -660,6 +672,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Save" xml:space="preserve">
     <value>حفظ</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SaveOCRTextToHistory" xml:space="preserve">
+    <value>اجعل النص في اللقطات قابلاً للبحث في السجل</value>
   </data>
   <data name="ApplicationSettingsWindow_SaveRecentTasks" xml:space="preserve">
     <value>حفظ المهام الأخيرة</value>
@@ -1294,6 +1309,45 @@
   <data name="DebugLogWindow_UploadPrompt" xml:space="preserve">
     <value>هل تريد رفع سجل تصحيح الأخطاء؟</value>
   </data>
+  <data name="DisplayDiagnosticsWindow_Copied" xml:space="preserve">
+    <value>تم نسخ التقرير إلى الحافظة.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_CopyToClipboard" xml:space="preserve">
+    <value>نسخ إلى الحافظة</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Description" xml:space="preserve">
+    <value>أرفق هذا التقرير عند الإبلاغ عن مشكلة في التحجيم أو تعدد الشاشات أو الالتقاط في المكان الخطأ.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_DisplayLayout" xml:space="preserve">
+    <value>تخطيط الشاشات</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_MouseCursor" xml:space="preserve">
+    <value>مؤشر الماوس</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_PrimaryMonitor" xml:space="preserve">
+    <value>الشاشة الرئيسية</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_ReservedArea" xml:space="preserve">
+    <value>شريط المهام أو شريط تطبيق</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveAs" xml:space="preserve">
+    <value>حفظ كملف ‎.txt...</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveDialogTitle" xml:space="preserve">
+    <value>حفظ تشخيص الشاشات</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Saved0" xml:space="preserve">
+    <value>تم حفظ التقرير في {0}</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_TextFile" xml:space="preserve">
+    <value>ملف نصي</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Title" xml:space="preserve">
+    <value>ShareX - تشخيص الشاشات</value>
+  </data>
   <data name="DragDropUploadWindow_DropHere" xml:space="preserve">
     <value>أفلت هنا</value>
   </data>
@@ -1437,7 +1491,7 @@
     <value>يمكنك تغيير هذا في أي وقت من إعدادات التطبيق.</value>
   </data>
   <data name="IconPackPrompt_LegacyDescription" xml:space="preserve">
-    <value>الأيقونات الملونة من ShareX 21.</value>
+    <value>أيقونات ملونة ومفصّلة بأسلوب كلاسيكي.</value>
   </data>
   <data name="IconPackPrompt_ModernDescription" xml:space="preserve">
     <value>أيقونات خطية بسيطة تتبع ألوان السمة.</value>
@@ -1556,6 +1610,9 @@
   <data name="MainMenuBuilder_Discord" xml:space="preserve">
     <value>Discord...</value>
   </data>
+  <data name="MainMenuBuilder_DisplayDiagnostics" xml:space="preserve">
+    <value>تشخيص الشاشات...</value>
+  </data>
   <data name="MainMenuBuilder_Donate" xml:space="preserve">
     <value>تبرع</value>
   </data>
@@ -1672,6 +1729,9 @@
   </data>
   <data name="MainMenuBuilder_PinToScreenDialog" xml:space="preserve">
     <value>تثيبت على الشاشة</value>
+  </data>
+  <data name="MainMenuBuilder_PixelEditor" xml:space="preserve">
+    <value>محرر البكسل...</value>
   </data>
   <data name="MainMenuBuilder_QRCode" xml:space="preserve">
     <value>قارئ QR</value>
@@ -1849,6 +1909,9 @@
   </data>
   <data name="MainWindow_EditImageInPhotoEditor" xml:space="preserve">
     <value>تعديل في محرر الصور...</value>
+  </data>
+  <data name="MainWindow_EditImageInPixelEditor" xml:space="preserve">
+    <value>تعديل في محرر البكسل...</value>
   </data>
   <data name="MainWindow_File" xml:space="preserve">
     <value>ملف</value>
@@ -2239,23 +2302,20 @@
   <data name="StartScreen_GetStarted" xml:space="preserve">
     <value>ابدأ</value>
   </data>
-  <data name="StartScreen_PersonalizeSubtitle" xml:space="preserve">
-    <value>اختر الشكل والمظهر المناسبين للتطبيق.</value>
-  </data>
-  <data name="StartScreen_PersonalizeTitle" xml:space="preserve">
-    <value>اجعل ShareX مناسبًا لك</value>
-  </data>
-  <data name="StartScreen_PlatformNote" xml:space="preserve">
-    <value>مفتوح المصدر • مصمم لنظام Windows</value>
-  </data>
   <data name="StartScreen_SettingsNote" xml:space="preserve">
     <value>يمكنك تغيير هذه الخيارات في أي وقت من إعدادات التطبيق.</value>
   </data>
+  <data name="StartScreen_Spacious" xml:space="preserve">
+    <value>واسع</value>
+  </data>
+  <data name="StartScreen_ThankYou" xml:space="preserve">
+    <value>شكرًا لتنزيلك ShareX</value>
+  </data>
+  <data name="StartScreen_UseSystemSetting" xml:space="preserve">
+    <value>استخدام إعداد النظام</value>
+  </data>
   <data name="StartScreen_Welcome" xml:space="preserve">
     <value>مرحبًا بك في ShareX</value>
-  </data>
-  <data name="StartScreen_WelcomeSubtitle" xml:space="preserve">
-    <value>التقط أي شيء وحرّره وشاركه بطريقتك.</value>
   </data>
   <data name="TaskHelpers_AddCustomUploaderConfirmation" xml:space="preserve">
     <value>هل تريد إضافة أداة الرفع المخصصة «{0}»؟</value>
@@ -2393,6 +2453,9 @@
   <data name="TaskSettingsWindow_AutoShortenURLLength" xml:space="preserve">
     <value>طول الاختصار التلقائي لعناوين URL</value>
   </data>
+  <data name="TaskSettingsWindow_AutoSizeWindow" xml:space="preserve">
+    <value>ضبط حجم النافذة لتناسب الصورة</value>
+  </data>
   <data name="TaskSettingsWindow_AutomaticJPEG" xml:space="preserve">
     <value>JPEG تلقائي</value>
   </data>
@@ -2468,6 +2531,9 @@
   <data name="TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink" xml:space="preserve">
     <value>إغلاق نافذة OCR بعد فتح رابط الخدمة</value>
   </data>
+  <data name="TaskSettingsWindow_CompactImageEditorToolbar" xml:space="preserve">
+    <value>شريط أدوات مضغوط لمحرّر الصور</value>
+  </data>
   <data name="TaskSettingsWindow_CompactRegionCaptureToolbar" xml:space="preserve">
     <value>شريط أدوات مضغوط لالتقاط المنطقة</value>
   </data>
@@ -2485,9 +2551,6 @@
   </data>
   <data name="TaskSettingsWindow_CustomizeToolbarWithEllipsis" xml:space="preserve">
     <value>تخصيص شريط الأدوات...</value>
-  </data>
-  <data name="TaskSettingsWindow_DefaultLanguage" xml:space="preserve">
-    <value>اللغة الافتراضية:</value>
   </data>
   <data name="TaskSettingsWindow_DeleteInputFile" xml:space="preserve">
     <value>حذف ملف الإدخال</value>
@@ -2542,6 +2605,9 @@
   </data>
   <data name="TaskSettingsWindow_Extensions" xml:space="preserve">
     <value>الامتدادات:</value>
+  </data>
+  <data name="TaskSettingsWindow_FFmpegRecorderOnly" xml:space="preserve">
+    <value>يُستخدم فقط مع مسجل FFmpeg. أوقف تشغيل مسجل الشاشة المدمج لتغيير هذا الإعداد.</value>
   </data>
   <data name="TaskSettingsWindow_FTPAccount" xml:space="preserve">
     <value>حساب FTP:</value>
@@ -2675,6 +2741,9 @@
   <data name="TaskSettingsWindow_MiddleClickAction" xml:space="preserve">
     <value>إجراء النقر الأوسط:</value>
   </data>
+  <data name="TaskSettingsWindow_Monitor" xml:space="preserve">
+    <value>الشاشة:</value>
+  </data>
   <data name="TaskSettingsWindow_Mouse4Click" xml:space="preserve">
     <value>نقر زر الماوس 4:</value>
   </data>
@@ -2686,6 +2755,12 @@
   </data>
   <data name="TaskSettingsWindow_MouseHighlighterOptions" xml:space="preserve">
     <value>خيارات تمييز الماوس...</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheel" xml:space="preserve">
+    <value>عجلة الفأرة:</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheelTooltip" xml:space="preserve">
+    <value>ما يفعله التمرير بالمكبر. اضغط مع الاستمرار على Ctrl أثناء التمرير لتنفيذ الإجراء الآخر.</value>
   </data>
   <data name="TaskSettingsWindow_MoveDown" xml:space="preserve">
     <value>نقل إلى أسفل</value>
@@ -2812,12 +2887,6 @@
   </data>
   <data name="TaskSettingsWindow_OCR" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRHelp" xml:space="preserve">
-    <value>مساعدة OCR...</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRLanguagesAreUnavailable" xml:space="preserve">
-    <value>لغات OCR غير متاحة</value>
   </data>
   <data name="TaskSettingsWindow_OnlyApplyEffectsToRegionCapture" xml:space="preserve">
     <value>تطبيق التأثيرات على التقاط المنطقة فقط</value>
@@ -2981,6 +3050,9 @@
   <data name="TaskSettingsWindow_RightClickAction" xml:space="preserve">
     <value>إجراء النقر الأيمن:</value>
   </data>
+  <data name="TaskSettingsWindow_RightClickDeletesShape" xml:space="preserve">
+    <value>النقر بزر الماوس الأيمن يحذف الشكل الموجود تحت المؤشر</value>
+  </data>
   <data name="TaskSettingsWindow_RightClickToInsertAnInputOrOutputFileToken" xml:space="preserve">
     <value>انقر بزر الماوس الأيمن لإدراج رمز ملف إدخال أو إخراج.</value>
   </data>
@@ -3116,8 +3188,17 @@
   <data name="TaskSettingsWindow_TimeZoneLabel" xml:space="preserve">
     <value>المنطقة الزمنية:</value>
   </data>
+  <data name="TaskSettingsWindow_ToastMonitorNotConnected0" xml:space="preserve">
+    <value>الشاشة {0} (غير متصلة)</value>
+  </data>
+  <data name="TaskSettingsWindow_ToastMonitorScreen0123" xml:space="preserve">
+    <value>الشاشة {0}: {1} ({2} عند {3})</value>
+  </data>
   <data name="TaskSettingsWindow_ToastNotification" xml:space="preserve">
     <value>الإشعار</value>
+  </data>
+  <data name="TaskSettingsWindow_ToolbarButtonSizePixels" xml:space="preserve">
+    <value>حجم أزرار شريط الأدوات (بكسل):</value>
   </data>
   <data name="TaskSettingsWindow_Tools" xml:space="preserve">
     <value>الأدوات</value>
@@ -3166,6 +3247,9 @@
   </data>
   <data name="TaskSettingsWindow_UseCustomTimeZone" xml:space="preserve">
     <value>استخدام منطقة زمنية مخصصة</value>
+  </data>
+  <data name="TaskSettingsWindow_UseCustomToolbarButtonSize" xml:space="preserve">
+    <value>استخدام حجم مخصص لأزرار شريط الأدوات</value>
   </data>
   <data name="TaskSettingsWindow_UseFixedDuration" xml:space="preserve">
     <value>استخدام مدة ثابتة</value>

@@ -45,8 +45,7 @@ namespace ShareX
     public enum UpdateChannel // Localized
     {
         Release,
-        PreRelease,
-        Dev
+        PreRelease
     }
 
     public enum SupportedLanguage
@@ -293,6 +292,8 @@ namespace ShareX
         [Category(EnumExtensions.HotkeyType_Category_Tools)]
         PhotoEditor,
         [Category(EnumExtensions.HotkeyType_Category_Tools)]
+        PixelEditor,
+        [Category(EnumExtensions.HotkeyType_Category_Tools)]
         ImageBeautifier,
         [Category(EnumExtensions.HotkeyType_Category_Tools)]
         ImageEffects,
@@ -397,6 +398,13 @@ namespace ShareX
         DeleteFile
     }
 
+    public enum ToastWindowMonitor // Localized
+    {
+        ActiveMonitor,
+        PrimaryMonitor,
+        SpecificMonitor
+    }
+
     public enum ThumbnailViewClickAction // Localized
     {
         Default,
@@ -424,6 +432,11 @@ namespace ShareX
     public enum ImagePreviewVisibility // Localized
     {
         Show, Hide, Automatic
+    }
+
+    public enum ImagePreviewLocation // Localized
+    {
+        Side, Bottom
     }
 
     public enum TaskViewMode // Localized

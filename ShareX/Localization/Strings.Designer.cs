@@ -3294,11 +3294,6 @@ namespace ShareX.Localization {
                 return ResourceManager.GetString("TaskSettingsWindow_AutomaticallyCopyResultsToClipboard", resourceCulture);
             }
         }
-        public static string TaskSettingsWindow_DefaultLanguage {
-            get {
-                return ResourceManager.GetString("TaskSettingsWindow_DefaultLanguage", resourceCulture);
-            }
-        }
         public static string TaskSettingsWindow_ProcessOCRSilently {
             get {
                 return ResourceManager.GetString("TaskSettingsWindow_ProcessOCRSilently", resourceCulture);
@@ -3307,11 +3302,6 @@ namespace ShareX.Localization {
         public static string TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink {
             get {
                 return ResourceManager.GetString("TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink", resourceCulture);
-            }
-        }
-        public static string TaskSettingsWindow_OCRHelp {
-            get {
-                return ResourceManager.GetString("TaskSettingsWindow_OCRHelp", resourceCulture);
             }
         }
         public static string TaskSettingsWindow_CaptureOrClipboardUpload {
@@ -3659,6 +3649,11 @@ namespace ShareX.Localization {
                 return ResourceManager.GetString("TaskSettingsWindow_ImageEditor", resourceCulture);
             }
         }
+        public static string TaskSettingsWindow_AutoSizeWindow {
+            get {
+                return ResourceManager.GetString("TaskSettingsWindow_AutoSizeWindow", resourceCulture);
+            }
+        }
         public static string TaskSettingsWindow_RememberWindowState {
             get {
                 return ResourceManager.GetString("TaskSettingsWindow_RememberWindowState", resourceCulture);
@@ -3717,11 +3712,6 @@ namespace ShareX.Localization {
         public static string TaskSettingsWindow_Advanced {
             get {
                 return ResourceManager.GetString("TaskSettingsWindow_Advanced", resourceCulture);
-            }
-        }
-        public static string TaskSettingsWindow_OCRLanguagesAreUnavailable {
-            get {
-                return ResourceManager.GetString("TaskSettingsWindow_OCRLanguagesAreUnavailable", resourceCulture);
             }
         }
         public static string TaskSettingsWindow_X {
@@ -5659,26 +5649,6 @@ namespace ShareX.Localization {
                 return ResourceManager.GetString("StartScreen_Welcome", resourceCulture);
             }
         }
-        public static string StartScreen_WelcomeSubtitle {
-            get {
-                return ResourceManager.GetString("StartScreen_WelcomeSubtitle", resourceCulture);
-            }
-        }
-        public static string StartScreen_PlatformNote {
-            get {
-                return ResourceManager.GetString("StartScreen_PlatformNote", resourceCulture);
-            }
-        }
-        public static string StartScreen_PersonalizeTitle {
-            get {
-                return ResourceManager.GetString("StartScreen_PersonalizeTitle", resourceCulture);
-            }
-        }
-        public static string StartScreen_PersonalizeSubtitle {
-            get {
-                return ResourceManager.GetString("StartScreen_PersonalizeSubtitle", resourceCulture);
-            }
-        }
         public static string StartScreen_SettingsNote {
             get {
                 return ResourceManager.GetString("StartScreen_SettingsNote", resourceCulture);
@@ -5800,6 +5770,7 @@ namespace ShareX.Localization {
         public static string TaskListView_Status => ResourceManager.GetString("TaskListView_Status", resourceCulture);
         public static string TaskListView_URL => ResourceManager.GetString("TaskListView_URL", resourceCulture);
         public static string ApplicationSettingsWindow_CompactMode => ResourceManager.GetString("ApplicationSettingsWindow_CompactMode", resourceCulture);
+        public static string ApplicationSettingsWindow_AlwaysExpandScrollBars => ResourceManager.GetString("ApplicationSettingsWindow_AlwaysExpandScrollBars", resourceCulture);
         public static string MainMenuBuilder_ScreenshotDelayJustOnce => ResourceManager.GetString("MainMenuBuilder_ScreenshotDelayJustOnce", resourceCulture);
         public static string ApplicationSettingsWindow_ImagePreviewLabel => ResourceManager.GetString("ApplicationSettingsWindow_ImagePreviewLabel", resourceCulture);
         public static string ApplicationSettingsWindow_Spacing => ResourceManager.GetString("ApplicationSettingsWindow_Spacing", resourceCulture);
@@ -5816,5 +5787,38 @@ namespace ShareX.Localization {
         public static string TaskSettingsWindow_NativeRecorderHDRToneMapping => ResourceManager.GetString("TaskSettingsWindow_NativeRecorderHDRToneMapping", resourceCulture);
         public static string ApplicationSettingsWindow_ShowFileDeleteConfirmation => ResourceManager.GetString("ApplicationSettingsWindow_ShowFileDeleteConfirmation", resourceCulture);
         public static string FileDeleteConfirmation_DontRemindAgain => ResourceManager.GetString("FileDeleteConfirmation_DontRemindAgain", resourceCulture);
+        public static string TaskSettingsWindow_ToolbarButtonSizePixels => ResourceManager.GetString("TaskSettingsWindow_ToolbarButtonSizePixels", resourceCulture);
+        public static string TaskSettingsWindow_UseCustomToolbarButtonSize => ResourceManager.GetString("TaskSettingsWindow_UseCustomToolbarButtonSize", resourceCulture);
+        public static string TaskSettingsWindow_MouseWheel => ResourceManager.GetString("TaskSettingsWindow_MouseWheel", resourceCulture);
+        public static string TaskSettingsWindow_MouseWheelTooltip => ResourceManager.GetString("TaskSettingsWindow_MouseWheelTooltip", resourceCulture);
+        public static string ApplicationSettingsWindow_ImagePreviewLocationLabel => ResourceManager.GetString("ApplicationSettingsWindow_ImagePreviewLocationLabel", resourceCulture);
+        public static string TaskSettingsWindow_Monitor => ResourceManager.GetString("TaskSettingsWindow_Monitor", resourceCulture);
+        public static string TaskSettingsWindow_ToastMonitorNotConnected0 => ResourceManager.GetString("TaskSettingsWindow_ToastMonitorNotConnected0", resourceCulture);
+        public static string TaskSettingsWindow_ToastMonitorScreen0123 => ResourceManager.GetString("TaskSettingsWindow_ToastMonitorScreen0123", resourceCulture);
+        public static string TaskSettingsWindow_RightClickDeletesShape => ResourceManager.GetString("TaskSettingsWindow_RightClickDeletesShape", resourceCulture);
+        public static string StartScreen_ThankYou => ResourceManager.GetString("StartScreen_ThankYou", resourceCulture);
+        public static string StartScreen_UseSystemSetting => ResourceManager.GetString("StartScreen_UseSystemSetting", resourceCulture);
+        public static string StartScreen_Spacious => ResourceManager.GetString("StartScreen_Spacious", resourceCulture);
+        public static string ApplicationSettingsWindow_SaveOCRTextToHistory => ResourceManager.GetString("ApplicationSettingsWindow_SaveOCRTextToHistory", resourceCulture);
+        public static string MainMenuBuilder_DisplayDiagnostics => ResourceManager.GetString("MainMenuBuilder_DisplayDiagnostics", resourceCulture);
+        public static string DisplayDiagnosticsWindow_Title => ResourceManager.GetString("DisplayDiagnosticsWindow_Title", resourceCulture);
+        public static string DisplayDiagnosticsWindow_CopyToClipboard => ResourceManager.GetString("DisplayDiagnosticsWindow_CopyToClipboard", resourceCulture);
+        public static string DisplayDiagnosticsWindow_SaveAs => ResourceManager.GetString("DisplayDiagnosticsWindow_SaveAs", resourceCulture);
+        public static string DisplayDiagnosticsWindow_Refresh => ResourceManager.GetString("DisplayDiagnosticsWindow_Refresh", resourceCulture);
+        public static string DisplayDiagnosticsWindow_DisplayLayout => ResourceManager.GetString("DisplayDiagnosticsWindow_DisplayLayout", resourceCulture);
+        public static string DisplayDiagnosticsWindow_Description => ResourceManager.GetString("DisplayDiagnosticsWindow_Description", resourceCulture);
+        public static string DisplayDiagnosticsWindow_PrimaryMonitor => ResourceManager.GetString("DisplayDiagnosticsWindow_PrimaryMonitor", resourceCulture);
+        public static string DisplayDiagnosticsWindow_ReservedArea => ResourceManager.GetString("DisplayDiagnosticsWindow_ReservedArea", resourceCulture);
+        public static string DisplayDiagnosticsWindow_MouseCursor => ResourceManager.GetString("DisplayDiagnosticsWindow_MouseCursor", resourceCulture);
+        public static string DisplayDiagnosticsWindow_Copied => ResourceManager.GetString("DisplayDiagnosticsWindow_Copied", resourceCulture);
+        public static string DisplayDiagnosticsWindow_Saved0 => ResourceManager.GetString("DisplayDiagnosticsWindow_Saved0", resourceCulture);
+        public static string DisplayDiagnosticsWindow_TextFile => ResourceManager.GetString("DisplayDiagnosticsWindow_TextFile", resourceCulture);
+        public static string DisplayDiagnosticsWindow_SaveDialogTitle => ResourceManager.GetString("DisplayDiagnosticsWindow_SaveDialogTitle", resourceCulture);
+        public static string MainMenuBuilder_PixelEditor => ResourceManager.GetString("MainMenuBuilder_PixelEditor", resourceCulture);
+        public static string MainWindow_EditImageInPixelEditor => ResourceManager.GetString("MainWindow_EditImageInPixelEditor", resourceCulture);
+        public static string ApplicationSettingsWindow_DescriptionCantBeEmpty => ResourceManager.GetString("ApplicationSettingsWindow_DescriptionCantBeEmpty", resourceCulture);
+        public static string ApplicationSettingsWindow_FormatCantBeEmpty => ResourceManager.GetString("ApplicationSettingsWindow_FormatCantBeEmpty", resourceCulture);
+        public static string TaskSettingsWindow_CompactImageEditorToolbar => ResourceManager.GetString("TaskSettingsWindow_CompactImageEditorToolbar", resourceCulture);
+        public static string TaskSettingsWindow_FFmpegRecorderOnly => ResourceManager.GetString("TaskSettingsWindow_FFmpegRecorderOnly", resourceCulture);
     }
 }

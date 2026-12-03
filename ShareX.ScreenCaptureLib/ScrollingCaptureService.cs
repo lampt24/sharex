@@ -37,10 +37,10 @@ public sealed class ScrollingCaptureService : IDisposable
     public Bitmap Result => _manager.Result;
     public bool IsCapturing => _manager.IsCapturing;
 
-    public ScrollingCaptureService(ScrollingCaptureOptions options, ScrollingCaptureDirection direction = ScrollingCaptureDirection.Vertical)
+    public ScrollingCaptureService(ScrollingCaptureOptions options, ScrollingCaptureDirection direction = ScrollingCaptureDirection.Vertical, RegionCaptureOptions regionCaptureOptions = null)
     {
         Options = options;
-        _manager = new ScrollingCaptureManager(options, direction);
+        _manager = new ScrollingCaptureManager(options, direction, regionCaptureOptions);
     }
 
     public Task<bool> SelectWindowAsync() => _manager.SelectWindowAsync();

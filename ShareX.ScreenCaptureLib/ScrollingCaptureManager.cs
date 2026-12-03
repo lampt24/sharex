@@ -53,11 +53,13 @@ namespace ShareX.ScreenCaptureLib
         // Union of the frame areas that moved during a horizontal capture.
         private Rectangle movingBounds;
         private Bitmap firstScreenshot;
+        private readonly RegionCaptureOptions regionCaptureOptions;
 
-        public ScrollingCaptureManager(ScrollingCaptureOptions options, ScrollingCaptureDirection direction = ScrollingCaptureDirection.Vertical)
+        public ScrollingCaptureManager(ScrollingCaptureOptions options, ScrollingCaptureDirection direction = ScrollingCaptureDirection.Vertical, RegionCaptureOptions regionCaptureOptions = null)
         {
             Options = options;
             this.direction = direction;
+            this.regionCaptureOptions = regionCaptureOptions;
         }
 
         public void Dispose()
@@ -256,7 +258,7 @@ namespace ShareX.ScreenCaptureLib
 
         public async Task<bool> SelectWindowAsync()
         {
-            ScrollingCaptureTarget target = await ScrollingCapturePointWindow.SelectAsync(direction);
+            ScrollingCaptureTarget target = await ScrollingCapturePointWindow.SelectAsync(direction, regionCaptureOptions?.ActiveMonitorMode == true);
             if (target == null) return false;
             await Task.Delay(100);
             SetTarget(target);

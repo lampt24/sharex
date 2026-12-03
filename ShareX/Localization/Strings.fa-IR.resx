@@ -331,6 +331,9 @@
   <data name="ApplicationSettingsWindow_AdvancedUpload" xml:space="preserve">
     <value>بارگذاری</value>
   </data>
+  <data name="ApplicationSettingsWindow_AlwaysExpandScrollBars" xml:space="preserve">
+    <value>همیشه نوارهای پیمایش با عرض کامل نمایش داده شوند</value>
+  </data>
   <data name="ApplicationSettingsWindow_Application" xml:space="preserve">
     <value>برنامه</value>
   </data>
@@ -427,6 +430,9 @@
   <data name="ApplicationSettingsWindow_Description" xml:space="preserve">
     <value>شرح</value>
   </data>
+  <data name="ApplicationSettingsWindow_DescriptionCantBeEmpty" xml:space="preserve">
+    <value>شرح نمی تواند خالی باشد</value>
+  </data>
   <data name="ApplicationSettingsWindow_DevMode" xml:space="preserve">
     <value>حالت توسعه‌دهنده</value>
   </data>
@@ -505,6 +511,9 @@
   <data name="ApplicationSettingsWindow_Format" xml:space="preserve">
     <value>فرمت</value>
   </data>
+  <data name="ApplicationSettingsWindow_FormatCantBeEmpty" xml:space="preserve">
+    <value>فرمت نمی تواند خالی باشد</value>
+  </data>
   <data name="ApplicationSettingsWindow_General" xml:space="preserve">
     <value>عمومی</value>
   </data>
@@ -531,6 +540,9 @@
   </data>
   <data name="ApplicationSettingsWindow_ImagePreviewLabel" xml:space="preserve">
     <value>نمایانی پیش‌نمایش تصویر:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLocationLabel" xml:space="preserve">
+    <value>محل پیش‌نمایش تصویر:</value>
   </data>
   <data name="ApplicationSettingsWindow_ImagePrintSettings" xml:space="preserve">
     <value>تنظیمات چاپ عکس ...</value>
@@ -660,6 +672,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Save" xml:space="preserve">
     <value>ذخیره</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SaveOCRTextToHistory" xml:space="preserve">
+    <value>متن موجود در تصاویر گرفته‌شده در تاریخچه قابل جستجو شود</value>
   </data>
   <data name="ApplicationSettingsWindow_SaveRecentTasks" xml:space="preserve">
     <value>وظایف اخیر را ذخیره کن</value>
@@ -1294,6 +1309,45 @@
   <data name="DebugLogWindow_UploadPrompt" xml:space="preserve">
     <value>گزارش اشکال‌زدایی بارگذاری شود؟</value>
   </data>
+  <data name="DisplayDiagnosticsWindow_Copied" xml:space="preserve">
+    <value>گزارش در کلیپ‌بورد کپی شد.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_CopyToClipboard" xml:space="preserve">
+    <value>کپی در کلیپ‌بورد</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Description" xml:space="preserve">
+    <value>هنگام گزارش مشکل در مقیاس‌بندی، چند نمایشگر یا ضبط در جای نادرست، این گزارش را پیوست کنید.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_DisplayLayout" xml:space="preserve">
+    <value>چیدمان نمایشگرها</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_MouseCursor" xml:space="preserve">
+    <value>نشانگر ماوس</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_PrimaryMonitor" xml:space="preserve">
+    <value>نمایشگر اصلی</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Refresh" xml:space="preserve">
+    <value>بازخوانی</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_ReservedArea" xml:space="preserve">
+    <value>نوار وظیفه یا نوار برنامه</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveAs" xml:space="preserve">
+    <value>ذخیره به‌صورت ‎.txt...</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveDialogTitle" xml:space="preserve">
+    <value>ذخیره عیب‌یابی نمایشگرها</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Saved0" xml:space="preserve">
+    <value>گزارش در {0} ذخیره شد</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_TextFile" xml:space="preserve">
+    <value>فایل متنی</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Title" xml:space="preserve">
+    <value>ShareX - عیب‌یابی نمایشگرها</value>
+  </data>
   <data name="DragDropUploadWindow_DropHere" xml:space="preserve">
     <value>اینجا رها کنید</value>
   </data>
@@ -1437,7 +1491,7 @@ Please select a different hotkey or quit the conflicting application and reبا�
     <value>می‌توانید این را هر زمان در تنظیمات برنامه تغییر دهید.</value>
   </data>
   <data name="IconPackPrompt_LegacyDescription" xml:space="preserve">
-    <value>نمادهای رنگارنگ ShareX 21.</value>
+    <value>نمادهای رنگارنگ و پرجزئیات با سبکی کلاسیک.</value>
   </data>
   <data name="IconPackPrompt_ModernDescription" xml:space="preserve">
     <value>نمادهای خطی ساده که از رنگ‌های پوسته شما پیروی می‌کنند.</value>
@@ -1556,6 +1610,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   <data name="MainMenuBuilder_Discord" xml:space="preserve">
     <value>Discord...</value>
   </data>
+  <data name="MainMenuBuilder_DisplayDiagnostics" xml:space="preserve">
+    <value>عیب‌یابی نمایشگرها...</value>
+  </data>
   <data name="MainMenuBuilder_Donate" xml:space="preserve">
     <value>کمک مالی</value>
   </data>
@@ -1672,6 +1729,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   </data>
   <data name="MainMenuBuilder_PinToScreenDialog" xml:space="preserve">
     <value>سنجاق به صفحه</value>
+  </data>
+  <data name="MainMenuBuilder_PixelEditor" xml:space="preserve">
+    <value>ویرایشگر پیکسل...</value>
   </data>
   <data name="MainMenuBuilder_QRCode" xml:space="preserve">
     <value>کد QR</value>
@@ -1849,6 +1909,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   </data>
   <data name="MainWindow_EditImageInPhotoEditor" xml:space="preserve">
     <value>ویرایش در ویرایشگر عکس...</value>
+  </data>
+  <data name="MainWindow_EditImageInPixelEditor" xml:space="preserve">
+    <value>ویرایش در ویرایشگر پیکسل...</value>
   </data>
   <data name="MainWindow_File" xml:space="preserve">
     <value>فایل</value>
@@ -2239,23 +2302,20 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="StartScreen_GetStarted" xml:space="preserve">
     <value>شروع کنید</value>
   </data>
-  <data name="StartScreen_PersonalizeSubtitle" xml:space="preserve">
-    <value>ظاهر و حس برنامه را انتخاب کنید.</value>
-  </data>
-  <data name="StartScreen_PersonalizeTitle" xml:space="preserve">
-    <value>ShareX را مطابق سلیقه خود تنظیم کنید</value>
-  </data>
-  <data name="StartScreen_PlatformNote" xml:space="preserve">
-    <value>متن‌باز • ساخته‌شده برای Windows</value>
-  </data>
   <data name="StartScreen_SettingsNote" xml:space="preserve">
     <value>می‌توانید هر زمان این گزینه‌ها را در تنظیمات برنامه تغییر دهید.</value>
   </data>
+  <data name="StartScreen_Spacious" xml:space="preserve">
+    <value>گشاده</value>
+  </data>
+  <data name="StartScreen_ThankYou" xml:space="preserve">
+    <value>از اینکه ShareX را دانلود کردید سپاسگزاریم</value>
+  </data>
+  <data name="StartScreen_UseSystemSetting" xml:space="preserve">
+    <value>استفاده از تنظیمات سیستم</value>
+  </data>
   <data name="StartScreen_Welcome" xml:space="preserve">
     <value>به ShareX خوش آمدید</value>
-  </data>
-  <data name="StartScreen_WelcomeSubtitle" xml:space="preserve">
-    <value>هر چیزی را به روش خود ثبت، ویرایش و به‌اشتراک بگذارید.</value>
   </data>
   <data name="TaskHelpers_AddCustomUploaderConfirmation" xml:space="preserve">
     <value>آیا می‌خواهید بارگذار سفارشی «{0}» را اضافه کنید؟</value>
@@ -2393,6 +2453,9 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="TaskSettingsWindow_AutoShortenURLLength" xml:space="preserve">
     <value>طول کوتاه‌سازی خودکار URL</value>
   </data>
+  <data name="TaskSettingsWindow_AutoSizeWindow" xml:space="preserve">
+    <value>تنظیم اندازه پنجره متناسب با تصویر</value>
+  </data>
   <data name="TaskSettingsWindow_AutomaticJPEG" xml:space="preserve">
     <value>JPEG خودکار</value>
   </data>
@@ -2468,6 +2531,9 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink" xml:space="preserve">
     <value>بستن پنجره OCR پس از باز کردن پیوند سرویس</value>
   </data>
+  <data name="TaskSettingsWindow_CompactImageEditorToolbar" xml:space="preserve">
+    <value>نوار ابزار فشرده ویرایشگر عکس</value>
+  </data>
   <data name="TaskSettingsWindow_CompactRegionCaptureToolbar" xml:space="preserve">
     <value>نوار ابزار فشرده ثبت ناحیه</value>
   </data>
@@ -2485,9 +2551,6 @@ Do you want to abort the active ضبط صفحه?</value>
   </data>
   <data name="TaskSettingsWindow_CustomizeToolbarWithEllipsis" xml:space="preserve">
     <value>سفارشی‌سازی نوار ابزار...</value>
-  </data>
-  <data name="TaskSettingsWindow_DefaultLanguage" xml:space="preserve">
-    <value>زبان پیش‌فرض:</value>
   </data>
   <data name="TaskSettingsWindow_DeleteInputFile" xml:space="preserve">
     <value>حذف فایل ورودی</value>
@@ -2542,6 +2605,9 @@ Do you want to abort the active ضبط صفحه?</value>
   </data>
   <data name="TaskSettingsWindow_Extensions" xml:space="preserve">
     <value>پسوندها:</value>
+  </data>
+  <data name="TaskSettingsWindow_FFmpegRecorderOnly" xml:space="preserve">
+    <value>فقط ضبط‌کنندهٔ FFmpeg از این استفاده می‌کند. برای تغییر آن، ضبط‌کنندهٔ داخلی صفحه را خاموش کنید.</value>
   </data>
   <data name="TaskSettingsWindow_FTPAccount" xml:space="preserve">
     <value>حساب FTP:</value>
@@ -2675,6 +2741,9 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="TaskSettingsWindow_MiddleClickAction" xml:space="preserve">
     <value>عمل کلیک میانی:</value>
   </data>
+  <data name="TaskSettingsWindow_Monitor" xml:space="preserve">
+    <value>نمایشگر:</value>
+  </data>
   <data name="TaskSettingsWindow_Mouse4Click" xml:space="preserve">
     <value>کلیک دکمه ۴ ماوس:</value>
   </data>
@@ -2686,6 +2755,12 @@ Do you want to abort the active ضبط صفحه?</value>
   </data>
   <data name="TaskSettingsWindow_MouseHighlighterOptions" xml:space="preserve">
     <value>گزینه های هایلایت ماوس...</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheel" xml:space="preserve">
+    <value>چرخ ماوس:</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheelTooltip" xml:space="preserve">
+    <value>کاری که پیمایش با ذره‌بین انجام می‌دهد. هنگام پیمایش Ctrl را نگه دارید تا کار دیگر انجام شود.</value>
   </data>
   <data name="TaskSettingsWindow_MoveDown" xml:space="preserve">
     <value>انتقال به پایین</value>
@@ -2812,12 +2887,6 @@ Do you want to abort the active ضبط صفحه?</value>
   </data>
   <data name="TaskSettingsWindow_OCR" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRHelp" xml:space="preserve">
-    <value>راهنمای OCR...</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRLanguagesAreUnavailable" xml:space="preserve">
-    <value>زبان‌های OCR در دسترس نیستند</value>
   </data>
   <data name="TaskSettingsWindow_OnlyApplyEffectsToRegionCapture" xml:space="preserve">
     <value>اعمال جلوه‌ها فقط روی ثبت ناحیه</value>
@@ -2981,6 +3050,9 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="TaskSettingsWindow_RightClickAction" xml:space="preserve">
     <value>عمل کلیک راست:</value>
   </data>
+  <data name="TaskSettingsWindow_RightClickDeletesShape" xml:space="preserve">
+    <value>کلیک راست شکل زیر نشانگر را حذف می‌کند</value>
+  </data>
   <data name="TaskSettingsWindow_RightClickToInsertAnInputOrOutputFileToken" xml:space="preserve">
     <value>برای درج نشانه فایل ورودی یا خروجی راست‌کلیک کنید.</value>
   </data>
@@ -3116,8 +3188,17 @@ Do you want to abort the active ضبط صفحه?</value>
   <data name="TaskSettingsWindow_TimeZoneLabel" xml:space="preserve">
     <value>منطقه زمانی:</value>
   </data>
+  <data name="TaskSettingsWindow_ToastMonitorNotConnected0" xml:space="preserve">
+    <value>نمایشگر {0} (متصل نیست)</value>
+  </data>
+  <data name="TaskSettingsWindow_ToastMonitorScreen0123" xml:space="preserve">
+    <value>نمایشگر {0}: {1} ({2} در {3})</value>
+  </data>
   <data name="TaskSettingsWindow_ToastNotification" xml:space="preserve">
     <value>اعلان</value>
+  </data>
+  <data name="TaskSettingsWindow_ToolbarButtonSizePixels" xml:space="preserve">
+    <value>اندازه دکمه‌های نوار ابزار (پیکسل):</value>
   </data>
   <data name="TaskSettingsWindow_Tools" xml:space="preserve">
     <value>ابزارها</value>
@@ -3166,6 +3247,9 @@ Do you want to abort the active ضبط صفحه?</value>
   </data>
   <data name="TaskSettingsWindow_UseCustomTimeZone" xml:space="preserve">
     <value>استفاده از منطقه زمانی سفارشی</value>
+  </data>
+  <data name="TaskSettingsWindow_UseCustomToolbarButtonSize" xml:space="preserve">
+    <value>استفاده از اندازه سفارشی برای دکمه‌های نوار ابزار</value>
   </data>
   <data name="TaskSettingsWindow_UseFixedDuration" xml:space="preserve">
     <value>استفاده از مدت ثابت</value>

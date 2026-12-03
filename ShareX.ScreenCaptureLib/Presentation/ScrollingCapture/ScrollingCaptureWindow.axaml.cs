@@ -31,10 +31,10 @@ using Avalonia.Input;
 using Avalonia.Media;
 using ShareX.AvaloniaUI.Theming;
 using ShareX.HelpersLib;
+using ShareX.Icons;
 using System;
 using System.IO;
 using System.Threading.Tasks;
-using ShareX.Icons;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 using DrawingBitmap = SkiaSharp.SKBitmap;
 using ImageFormat = SkiaSharp.SKEncodedImageFormat;
@@ -58,7 +58,7 @@ public partial class ScrollingCaptureWindow : Window
     private Vector _panStartOffset;
 
     public ScrollingCaptureWindow()
-        : this(new ScrollingCaptureOptions(), ScrollingCaptureDirection.Vertical, null, null)
+        : this(new ScrollingCaptureOptions(), ScrollingCaptureDirection.Vertical, null, null, null)
     {
     }
 
@@ -66,10 +66,11 @@ public partial class ScrollingCaptureWindow : Window
         ScrollingCaptureOptions options,
         ScrollingCaptureDirection direction,
         Action<DrawingBitmap>? uploadRequested,
-        Action? playNotificationSound)
+        Action? playNotificationSound,
+        RegionCaptureOptions? regionCaptureOptions)
     {
         Direction = direction;
-        _service = new ScrollingCaptureService(options, direction);
+        _service = new ScrollingCaptureService(options, direction, regionCaptureOptions);
         _uploadRequested = uploadRequested;
         _playNotificationSound = playNotificationSound;
 

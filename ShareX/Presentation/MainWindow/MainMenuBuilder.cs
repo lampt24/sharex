@@ -235,7 +235,7 @@ internal sealed class MainMenuBuilder
         };
     }
 
-    private static IReadOnlyList<MainMenuEntry> BuildToolsMenu()
+    private IReadOnlyList<MainMenuEntry> BuildToolsMenu()
     {
         List<MainMenuEntry> items = new();
 
@@ -252,7 +252,7 @@ internal sealed class MainMenuBuilder
         return items;
     }
 
-    private static IReadOnlyList<MainMenuCategory> BuildToolCategories() =>
+    private IReadOnlyList<MainMenuCategory> BuildToolCategories() =>
     [
         new(Strings.MainMenuBuilder_ToolCategoryScreen,
         [
@@ -278,6 +278,8 @@ internal sealed class MainMenuBuilder
             Tool(nameof(Strings.MainMenuBuilder_ImageThumbnailer), Strings.MainMenuBuilder_ImageThumbnailer, AppIcons.ImageThumbnailer, () => TaskHelpers.OpenImageThumbnailer()),
             Tool(nameof(Strings.MainMenuBuilder_PhotoEditor), Strings.MainMenuBuilder_PhotoEditor, AppIcons.Layers, () => TaskHelpers.OpenPhotoEditor(),
                 badgeText: Strings.MainMenuBuilder_NewBadge),
+            Tool(nameof(Strings.MainMenuBuilder_PixelEditor), Strings.MainMenuBuilder_PixelEditor, AppIcons.PixelEditor, () => TaskHelpers.OpenPixelEditor(),
+                badgeText: Strings.MainMenuBuilder_NewBadge),
             Tool(nameof(Strings.MainMenuBuilder_ImageViewer), Strings.MainMenuBuilder_ImageViewer, AppIcons.Eye, () => TaskHelpers.OpenImageViewer()),
             Tool(nameof(Strings.MainMenuBuilder_ImageWatermark), Strings.MainMenuBuilder_ImageWatermark, AppIcons.Stamp, () => TaskHelpers.OpenImageWatermark())
         ]),
@@ -297,7 +299,7 @@ internal sealed class MainMenuBuilder
             Tool(nameof(Strings.MainMenuBuilder_HashChecker), Strings.MainMenuBuilder_HashChecker, AppIcons.Hash, () => TaskHelpers.OpenHashCheck()),
             Tool(nameof(Strings.MainMenuBuilder_IndexFolder), Strings.MainMenuBuilder_IndexFolder, AppIcons.FolderTree, () => TaskHelpers.OpenDirectoryIndexer()),
             Tool(nameof(Strings.MainMenuBuilder_Metadata), Strings.MainMenuBuilder_Metadata, AppIcons.Tag, () => TaskHelpers.OpenMetadataWindow()),
-            Tool(nameof(Strings.MainMenuBuilder_OCR), Strings.MainMenuBuilder_OCR, AppIcons.TextRecognition, async () => await TaskHelpers.OCRImage()),
+            Tool(nameof(Strings.MainMenuBuilder_OCR), Strings.MainMenuBuilder_OCR, AppIcons.TextRecognition, async () => await TaskHelpers.OCRImage(autoHideMainWindow: !_trayMenu)),
             Tool(nameof(Strings.MainMenuBuilder_QRCode), Strings.MainMenuBuilder_QRCode, AppIcons.QrCode, () => TaskHelpers.OpenQRCode()),
             Tool(nameof(Strings.MainMenuBuilder_RemoteStorageBrowser), Strings.MainMenuBuilder_RemoteStorageBrowser, AppIcons.RemoteStorageBrowser, () => TaskHelpers.OpenRemoteStorageBrowser())
         ]),
@@ -562,6 +564,7 @@ internal sealed class MainMenuBuilder
         return new List<MainMenuEntry>
         {
             Item(Strings.MainMenuBuilder_ShowDebugLog, AppIcons.FileText, () => Run(MainFormCommand.DebugLog)),
+            Item(Strings.MainMenuBuilder_DisplayDiagnostics, AppIcons.Monitor, () => Run(MainFormCommand.DisplayDiagnostics)),
             Item(Strings.MainMenuBuilder_TestImageUpload, AppIcons.ImageUpload, () => Run(MainFormCommand.TestImageUpload), uploadsEnabled),
             Item(Strings.MainMenuBuilder_TestTextUpload, AppIcons.FileUpload, () => Run(MainFormCommand.TestTextUpload), uploadsEnabled),
             Item(Strings.MainMenuBuilder_TestFileUpload, AppIcons.Upload, () => Run(MainFormCommand.TestFileUpload), uploadsEnabled),

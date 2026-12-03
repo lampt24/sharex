@@ -777,6 +777,9 @@ Yine de çalıştırmak istiyor musunuz?</value>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>Ekrana sabitle (Ekrandan)</value>
   </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>Piksel Düzenleyici</value>
+  </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>Tüm ekranı yakala</value>
   </data>
@@ -875,6 +878,12 @@ Yine de çalıştırmak istiyor musunuz?</value>
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>Görüntü dosyaları</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>Kenar</value>
   </data>
   <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
     <value>Otomatik</value>
@@ -1095,6 +1104,9 @@ Yine de çalıştırmak istiyor musunuz?</value>
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>Son bölgeyi yakala</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>Seçili bölgeyi yakala</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>Hiçbir şey yapma</value>
   </data>
@@ -1106,6 +1118,12 @@ Yine de çalıştırmak istiyor musunuz?</value>
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>Araç tipini değiştir</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>Büyüteci yeniden boyutlandır</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>Büyüteci yakınlaştır</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>Bilgisayar</value>
@@ -1314,6 +1332,12 @@ Yine de çalıştırmak istiyor musunuz?</value>
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>Karşıya dosya yükle</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>Etkin monitör</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>Birincil monitör</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1343,9 +1367,6 @@ Yine de çalıştırmak istiyor musunuz?</value>
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google resim arama</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>Dev</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>Ön sürüm</value>

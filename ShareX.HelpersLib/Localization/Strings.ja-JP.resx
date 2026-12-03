@@ -777,6 +777,9 @@
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>最前面に固定（スクリーンから）</value>
   </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>ピクセルエディター</value>
+  </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>すべてのスクリーンをキャプチャー</value>
   </data>
@@ -875,6 +878,12 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>画像ファイル</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>下</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>横</value>
   </data>
   <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
     <value>自動</value>
@@ -1095,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>最近使用した領域をキャプチャー</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>選択した領域をキャプチャー</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>何もしない</value>
   </data>
@@ -1106,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>ツールの種類を交換</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>拡大鏡のサイズを変更</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>拡大鏡をズーム</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>コンピュータ</value>
@@ -1314,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>ファイルをアップロード</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>アクティブモニター</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>プライマリモニター</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1343,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google 画像検索</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>開発版</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>準公開版</value>

@@ -331,6 +331,9 @@
   <data name="ApplicationSettingsWindow_AdvancedUpload" xml:space="preserve">
     <value>อัปโหลด</value>
   </data>
+  <data name="ApplicationSettingsWindow_AlwaysExpandScrollBars" xml:space="preserve">
+    <value>แสดงแถบเลื่อนแบบเต็มความกว้างเสมอ</value>
+  </data>
   <data name="ApplicationSettingsWindow_Application" xml:space="preserve">
     <value>แอปพลิเคชัน</value>
   </data>
@@ -427,6 +430,9 @@
   <data name="ApplicationSettingsWindow_Description" xml:space="preserve">
     <value>คำอธิบาย</value>
   </data>
+  <data name="ApplicationSettingsWindow_DescriptionCantBeEmpty" xml:space="preserve">
+    <value>คำอธิบายต้องไม่ว่างเปล่า</value>
+  </data>
   <data name="ApplicationSettingsWindow_DevMode" xml:space="preserve">
     <value>โหมดนักพัฒนา</value>
   </data>
@@ -505,6 +511,9 @@
   <data name="ApplicationSettingsWindow_Format" xml:space="preserve">
     <value>รูปแบบ</value>
   </data>
+  <data name="ApplicationSettingsWindow_FormatCantBeEmpty" xml:space="preserve">
+    <value>รูปแบบต้องไม่ว่างเปล่า</value>
+  </data>
   <data name="ApplicationSettingsWindow_General" xml:space="preserve">
     <value>ทั่วไป</value>
   </data>
@@ -531,6 +540,9 @@
   </data>
   <data name="ApplicationSettingsWindow_ImagePreviewLabel" xml:space="preserve">
     <value>การแสดงตัวอย่างรูปภาพ:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLocationLabel" xml:space="preserve">
+    <value>ตำแหน่งตัวอย่างรูปภาพ:</value>
   </data>
   <data name="ApplicationSettingsWindow_ImagePrintSettings" xml:space="preserve">
     <value>รูปภาพ พิมพ์ การตั้งค่า...</value>
@@ -660,6 +672,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Save" xml:space="preserve">
     <value>บันทึก</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SaveOCRTextToHistory" xml:space="preserve">
+    <value>ทำให้ค้นหาข้อความในภาพที่จับได้ในประวัติ</value>
   </data>
   <data name="ApplicationSettingsWindow_SaveRecentTasks" xml:space="preserve">
     <value>บันทึกงานล่าสุด</value>
@@ -1294,6 +1309,45 @@
   <data name="DebugLogWindow_UploadPrompt" xml:space="preserve">
     <value>อัปโหลด บันทึกการดีบัก?</value>
   </data>
+  <data name="DisplayDiagnosticsWindow_Copied" xml:space="preserve">
+    <value>คัดลอกรายงานไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_CopyToClipboard" xml:space="preserve">
+    <value>คัดลอกไปยังคลิปบอร์ด</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Description" xml:space="preserve">
+    <value>แนบรายงานนี้เมื่อแจ้งปัญหาเกี่ยวกับการปรับขนาด จอภาพหลายจอ หรือการจับภาพผิดตำแหน่ง</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_DisplayLayout" xml:space="preserve">
+    <value>การจัดวางจอแสดงผล</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_MouseCursor" xml:space="preserve">
+    <value>เคอร์เซอร์เมาส์</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_PrimaryMonitor" xml:space="preserve">
+    <value>จอภาพหลัก</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Refresh" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_ReservedArea" xml:space="preserve">
+    <value>แถบงานหรือแถบแอป</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveAs" xml:space="preserve">
+    <value>บันทึกเป็น .txt...</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveDialogTitle" xml:space="preserve">
+    <value>บันทึกการวินิจฉัยจอแสดงผล</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Saved0" xml:space="preserve">
+    <value>บันทึกรายงานไปที่ {0} แล้ว</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_TextFile" xml:space="preserve">
+    <value>ไฟล์ข้อความ</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Title" xml:space="preserve">
+    <value>ShareX - การวินิจฉัยจอแสดงผล</value>
+  </data>
   <data name="DragDropUploadWindow_DropHere" xml:space="preserve">
     <value>วาง ที่นี่</value>
   </data>
@@ -1437,7 +1491,7 @@
     <value>คุณเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อในการตั้งค่าแอปพลิเคชัน</value>
   </data>
   <data name="IconPackPrompt_LegacyDescription" xml:space="preserve">
-    <value>ไอคอนสีสันสดใสจาก ShareX 21</value>
+    <value>ไอคอนสีสันสดใสและละเอียดในสไตล์คลาสสิก</value>
   </data>
   <data name="IconPackPrompt_ModernDescription" xml:space="preserve">
     <value>ไอคอนเส้นเรียบง่ายที่ใช้สีตามธีมของคุณ</value>
@@ -1556,6 +1610,9 @@
   <data name="MainMenuBuilder_Discord" xml:space="preserve">
     <value>Discord...</value>
   </data>
+  <data name="MainMenuBuilder_DisplayDiagnostics" xml:space="preserve">
+    <value>การวินิจฉัยจอแสดงผล...</value>
+  </data>
   <data name="MainMenuBuilder_Donate" xml:space="preserve">
     <value>บริจาค...</value>
   </data>
@@ -1672,6 +1729,9 @@
   </data>
   <data name="MainMenuBuilder_PinToScreenDialog" xml:space="preserve">
     <value>ปักหมุดบนหน้าจอ...</value>
+  </data>
+  <data name="MainMenuBuilder_PixelEditor" xml:space="preserve">
+    <value>ตัวแก้ไขพิกเซล...</value>
   </data>
   <data name="MainMenuBuilder_QRCode" xml:space="preserve">
     <value>QR โค้ด...</value>
@@ -1849,6 +1909,9 @@
   </data>
   <data name="MainWindow_EditImageInPhotoEditor" xml:space="preserve">
     <value>แก้ไขในตัวแก้ไขรูปภาพ...</value>
+  </data>
+  <data name="MainWindow_EditImageInPixelEditor" xml:space="preserve">
+    <value>แก้ไขในตัวแก้ไขพิกเซล...</value>
   </data>
   <data name="MainWindow_File" xml:space="preserve">
     <value>ไฟล์</value>
@@ -2239,23 +2302,20 @@
   <data name="StartScreen_GetStarted" xml:space="preserve">
     <value>เริ่มต้นใช้งาน</value>
   </data>
-  <data name="StartScreen_PersonalizeSubtitle" xml:space="preserve">
-    <value>เลือกรูปลักษณ์และความรู้สึกของแอป</value>
-  </data>
-  <data name="StartScreen_PersonalizeTitle" xml:space="preserve">
-    <value>ปรับ ShareX ให้เป็นแบบคุณ</value>
-  </data>
-  <data name="StartScreen_PlatformNote" xml:space="preserve">
-    <value>โอเพนซอร์ส • สร้างขึ้นสำหรับ Windows</value>
-  </data>
   <data name="StartScreen_SettingsNote" xml:space="preserve">
     <value>คุณสามารถเปลี่ยนตัวเลือกเหล่านี้ได้ทุกเมื่อในการตั้งค่าแอปพลิเคชัน</value>
   </data>
+  <data name="StartScreen_Spacious" xml:space="preserve">
+    <value>กว้างขวาง</value>
+  </data>
+  <data name="StartScreen_ThankYou" xml:space="preserve">
+    <value>ขอบคุณที่ดาวน์โหลด ShareX</value>
+  </data>
+  <data name="StartScreen_UseSystemSetting" xml:space="preserve">
+    <value>ใช้การตั้งค่าระบบ</value>
+  </data>
   <data name="StartScreen_Welcome" xml:space="preserve">
     <value>ยินดีต้อนรับสู่ ShareX</value>
-  </data>
-  <data name="StartScreen_WelcomeSubtitle" xml:space="preserve">
-    <value>จับภาพ แก้ไข และแชร์ทุกอย่างในแบบของคุณ</value>
   </data>
   <data name="TaskHelpers_AddCustomUploaderConfirmation" xml:space="preserve">
     <value>คุณต้องการ เพิ่ม "{0}" ตัวอัปโหลดกำหนดเอง?</value>
@@ -2393,6 +2453,9 @@
   <data name="TaskSettingsWindow_AutoShortenURLLength" xml:space="preserve">
     <value>อัตโนมัติ URL กำลังย่อ ความยาว</value>
   </data>
+  <data name="TaskSettingsWindow_AutoSizeWindow" xml:space="preserve">
+    <value>ปรับขนาดหน้าต่างให้พอดีกับรูปภาพ</value>
+  </data>
   <data name="TaskSettingsWindow_AutomaticJPEG" xml:space="preserve">
     <value>อัตโนมัติ JPEG</value>
   </data>
@@ -2468,6 +2531,9 @@
   <data name="TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink" xml:space="preserve">
     <value>ปิดหน้าต่าง OCR หลังเปิดลิงก์บริการ</value>
   </data>
+  <data name="TaskSettingsWindow_CompactImageEditorToolbar" xml:space="preserve">
+    <value>แถบเครื่องมือตัวแก้ไขรูปภาพแบบกะทัดรัด</value>
+  </data>
   <data name="TaskSettingsWindow_CompactRegionCaptureToolbar" xml:space="preserve">
     <value>แถบเครื่องมือจับภาพพื้นที่แบบกะทัดรัด</value>
   </data>
@@ -2485,9 +2551,6 @@
   </data>
   <data name="TaskSettingsWindow_CustomizeToolbarWithEllipsis" xml:space="preserve">
     <value>ปรับแต่ง แถบเครื่องมือ...</value>
-  </data>
-  <data name="TaskSettingsWindow_DefaultLanguage" xml:space="preserve">
-    <value>ค่าเริ่มต้น ภาษา:</value>
   </data>
   <data name="TaskSettingsWindow_DeleteInputFile" xml:space="preserve">
     <value>ลบไฟล์อินพุต</value>
@@ -2542,6 +2605,9 @@
   </data>
   <data name="TaskSettingsWindow_Extensions" xml:space="preserve">
     <value>นามสกุล:</value>
+  </data>
+  <data name="TaskSettingsWindow_FFmpegRecorderOnly" xml:space="preserve">
+    <value>ใช้กับตัวบันทึก FFmpeg เท่านั้น ปิดตัวบันทึกหน้าจอในตัวเพื่อเปลี่ยนค่านี้</value>
   </data>
   <data name="TaskSettingsWindow_FTPAccount" xml:space="preserve">
     <value>บัญชี FTP:</value>
@@ -2675,6 +2741,9 @@
   <data name="TaskSettingsWindow_MiddleClickAction" xml:space="preserve">
     <value>กึ่งกลาง การทำงานเมื่อคลิก:</value>
   </data>
+  <data name="TaskSettingsWindow_Monitor" xml:space="preserve">
+    <value>จอภาพ:</value>
+  </data>
   <data name="TaskSettingsWindow_Mouse4Click" xml:space="preserve">
     <value>เมาส์ 4 คลิก:</value>
   </data>
@@ -2686,6 +2755,12 @@
   </data>
   <data name="TaskSettingsWindow_MouseHighlighterOptions" xml:space="preserve">
     <value>ตัวเลือกปากกาเน้นข้อความเมาส์...</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheel" xml:space="preserve">
+    <value>ล้อเมาส์:</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheelTooltip" xml:space="preserve">
+    <value>การทำงานของการเลื่อนกับแว่นขยาย กด Ctrl ค้างไว้ขณะเลื่อนเพื่อทำอีกการทำงานหนึ่ง</value>
   </data>
   <data name="TaskSettingsWindow_MoveDown" xml:space="preserve">
     <value>ย้ายลง</value>
@@ -2812,12 +2887,6 @@
   </data>
   <data name="TaskSettingsWindow_OCR" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRHelp" xml:space="preserve">
-    <value>OCR วิธีใช้...</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRLanguagesAreUnavailable" xml:space="preserve">
-    <value>OCR ภาษา ไม่พร้อมใช้งาน</value>
   </data>
   <data name="TaskSettingsWindow_OnlyApplyEffectsToRegionCapture" xml:space="preserve">
     <value>ใช้เอฟเฟกต์เฉพาะกับการจับภาพพื้นที่</value>
@@ -2981,6 +3050,9 @@
   <data name="TaskSettingsWindow_RightClickAction" xml:space="preserve">
     <value>คลิกขวา การดำเนินการ:</value>
   </data>
+  <data name="TaskSettingsWindow_RightClickDeletesShape" xml:space="preserve">
+    <value>คลิกขวาเพื่อลบรูปร่างที่อยู่ใต้เคอร์เซอร์</value>
+  </data>
   <data name="TaskSettingsWindow_RightClickToInsertAnInputOrOutputFileToken" xml:space="preserve">
     <value>คลิกขวาเพื่อแทรกโทเค็นไฟล์อินพุตหรือเอาต์พุต</value>
   </data>
@@ -3116,8 +3188,17 @@
   <data name="TaskSettingsWindow_TimeZoneLabel" xml:space="preserve">
     <value>เขตเวลา:</value>
   </data>
+  <data name="TaskSettingsWindow_ToastMonitorNotConnected0" xml:space="preserve">
+    <value>จอภาพ {0} (ไม่ได้เชื่อมต่อ)</value>
+  </data>
+  <data name="TaskSettingsWindow_ToastMonitorScreen0123" xml:space="preserve">
+    <value>จอภาพ {0}: {1} ({2} ที่ {3})</value>
+  </data>
   <data name="TaskSettingsWindow_ToastNotification" xml:space="preserve">
     <value>การแจ้งเตือนแบบป๊อปอัป</value>
+  </data>
+  <data name="TaskSettingsWindow_ToolbarButtonSizePixels" xml:space="preserve">
+    <value>ขนาดปุ่มแถบเครื่องมือ (พิกเซล):</value>
   </data>
   <data name="TaskSettingsWindow_Tools" xml:space="preserve">
     <value>เครื่องมือ</value>
@@ -3166,6 +3247,9 @@
   </data>
   <data name="TaskSettingsWindow_UseCustomTimeZone" xml:space="preserve">
     <value>ใช้ กำหนดเอง เขตเวลา</value>
+  </data>
+  <data name="TaskSettingsWindow_UseCustomToolbarButtonSize" xml:space="preserve">
+    <value>ใช้ขนาดปุ่มแถบเครื่องมือแบบกำหนดเอง</value>
   </data>
   <data name="TaskSettingsWindow_UseFixedDuration" xml:space="preserve">
     <value>ใช้ระยะเวลาคงที่</value>

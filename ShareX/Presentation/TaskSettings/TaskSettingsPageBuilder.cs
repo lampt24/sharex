@@ -25,10 +25,10 @@
 
 #nullable enable
 
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.Data.Converters;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -253,6 +253,7 @@ internal sealed class TaskSettingsPageBuilder
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_DurationSeconds, Number(() => (decimal)general.ToastWindowDuration, value => general.ToastWindowDuration = (float)value, 0, 60, 0.1m)));
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_FadeDurationSeconds, Number(() => (decimal)general.ToastWindowFadeDuration, value => general.ToastWindowFadeDuration = (float)value, 0, 10, 0.1m)));
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_Placement, EnumCombo(() => general.ToastWindowPlacement, value => general.ToastWindowPlacement = value)));
+        toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_Monitor, ToastMonitorCombo(general)));
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_Width, Number(() => general.ToastWindowSize.Width, value => general.ToastWindowSize = new DrawingSize((int)value, general.ToastWindowSize.Height), 100, 2000)));
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_Height, Number(() => general.ToastWindowSize.Height, value => general.ToastWindowSize = new DrawingSize(general.ToastWindowSize.Width, (int)value), 50, 2000)));
         toastOptions.Children.Add(Row(Strings.TaskSettingsWindow_LeftClickAction, EnumCombo(() => general.ToastWindowLeftClickAction, value => general.ToastWindowLeftClickAction = value)));
@@ -520,6 +521,11 @@ internal sealed class TaskSettingsPageBuilder
         BindEnabled(magnifierSize, magnifier);
         BindEnabled(pixelCount, magnifier);
 
+        BoundValue<bool> customToolbarButtonSize = new(options.UseCustomToolbarButtonSize, value => options.UseCustomToolbarButtonSize = value);
+        NumericUpDown toolbarButtonSize = Number(() => options.ToolbarButtonSize, value => options.ToolbarButtonSize = (int)value,
+            RegionCaptureOptions.ToolbarButtonSizeMinimum, RegionCaptureOptions.ToolbarButtonSizeMaximum);
+        BindEnabled(toolbarButtonSize, customToolbarButtonSize);
+
         return Page("capture-region", Strings.TaskSettingsWindow_RegionCapture, AppIcons.Crop,
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_Selection,
                 quickCapture,
@@ -529,12 +535,16 @@ internal sealed class TaskSettingsPageBuilder
                 Row(Strings.TaskSettingsWindow_BackgroundDimStrengthPercent, Number(() => options.BackgroundDimStrength, value => options.BackgroundDimStrength = (int)value, 0, 100)),
                 Check(Strings.TaskSettingsWindow_DimHoveredWindowsAndControls, () => options.DimAllExceptSelection, value => options.DimAllExceptSelection = value),
                 Check(Strings.TaskSettingsWindow_CompactRegionCaptureToolbar, () => options.CompactToolbar, value => options.CompactToolbar = value),
+                Check(Strings.TaskSettingsWindow_UseCustomToolbarButtonSize, customToolbarButtonSize),
+                Row(Strings.TaskSettingsWindow_ToolbarButtonSizePixels, toolbarButtonSize),
                 Button(Strings.TaskSettingsWindow_CustomizeToolbarWithEllipsis, () => _window.ShowRegionCaptureToolbarEditor(options))),
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_MouseActions,
                 Row(Strings.TaskSettingsWindow_RightClick, EnumCombo(() => options.RegionCaptureActionRightClick, value => options.RegionCaptureActionRightClick = value)),
                 Row(Strings.TaskSettingsWindow_MiddleClick, EnumCombo(() => options.RegionCaptureActionMiddleClick, value => options.RegionCaptureActionMiddleClick = value)),
                 Row(Strings.TaskSettingsWindow_Mouse4Click, EnumCombo(() => options.RegionCaptureActionX1Click, value => options.RegionCaptureActionX1Click = value)),
-                Row(Strings.TaskSettingsWindow_Mouse5Click, EnumCombo(() => options.RegionCaptureActionX2Click, value => options.RegionCaptureActionX2Click = value))),
+                Row(Strings.TaskSettingsWindow_Mouse5Click, EnumCombo(() => options.RegionCaptureActionX2Click, value => options.RegionCaptureActionX2Click = value)),
+                Row(Strings.TaskSettingsWindow_MouseWheel, EnumCombo(() => options.MagnifierScrollAction, value => options.MagnifierScrollAction = value),
+                    Strings.TaskSettingsWindow_MouseWheelTooltip)),
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_InformationAndMagnifier,
                 Check(Strings.TaskSettingsWindow_ShowPositionAndSizeInfo, () => options.ShowInfo, value => options.ShowInfo = value),
                 Check(Strings.TaskSettingsWindow_UseCustomInfoText, customInfo), customInfoText,
@@ -612,8 +622,11 @@ internal sealed class TaskSettingsPageBuilder
         Control twoPass = Check(Strings.TaskSettingsWindow_RecordLosslesslyFirstThenApplyEncodingOptions, () => capture.ScreenRecordTwoPassEncoding, value => capture.ScreenRecordTwoPassEncoding = value);
         Control legacyOptions = Button(Strings.TaskSettingsWindow_ScreenRecordingOptionsWithEllipsis, ShowScreenRecordingOptions);
         foreach (Control control in new[] { systemAudio, systemAudioDevice, microphone, microphoneDevice, hardware, bitrate, hdrToneMapping }) BindEnabled(control, native);
-        BindEnabled(twoPass, native, invert: true);
-        BindEnabled(legacyOptions, native, invert: true);
+        foreach (Control control in new[] { twoPass, legacyOptions })
+        {
+            BindEnabled(control, native, invert: true);
+            BindDisabledTip(control, native, Strings.TaskSettingsWindow_FFmpegRecorderOnly);
+        }
         BoundValue<bool> fixedDuration = new(capture.ScreenRecordFixedDuration, value => capture.ScreenRecordFixedDuration = value);
         NumericUpDown duration = Number(() => (decimal)capture.ScreenRecordDuration, value => capture.ScreenRecordDuration = (float)value, 0, 86400, 0.1m);
         BindEnabled(duration, fixedDuration);
@@ -719,31 +732,14 @@ internal sealed class TaskSettingsPageBuilder
     private Control BuildOcrPage()
     {
         OCROptions options = _settings.CaptureSettings.OCROptions;
-        ComboBox language;
-
-        try
-        {
-            OCRLanguageOption[] languages = OCRHelper.AvailableLanguages.OrderBy(x => x.DisplayName).ToArray();
-            OCRLanguageOption selected = languages.FirstOrDefault(x => x.LanguageTag.Equals(options.Language, StringComparison.OrdinalIgnoreCase)) ?? languages.First();
-            options.Language = selected.LanguageTag;
-            language = ObjectCombo(languages, () => selected, value => options.Language = value.LanguageTag, value => value.DisplayName);
-        }
-        catch
-        {
-            language = new ComboBox { IsEnabled = false, PlaceholderText = Strings.TaskSettingsWindow_OCRLanguagesAreUnavailable };
-            language.Classes.Add("form-control");
-        }
-
         BoundValue<bool> silent = new(options.Silent, value => options.Silent = value);
         CheckBox autoCopy = Check(Strings.TaskSettingsWindow_AutomaticallyCopyResultsToClipboard, () => options.AutoCopy, value => options.AutoCopy = value);
         BindEnabled(autoCopy, silent, invert: true);
 
         return Page("capture-ocr", Strings.TaskSettingsWindow_OCR, AppIcons.TextRecognition,
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_OpticalCharacterRecognition,
-                Row(Strings.TaskSettingsWindow_DefaultLanguage, language),
                 Check(Strings.TaskSettingsWindow_ProcessOCRSilently, silent), autoCopy,
-                Check(Strings.TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink, () => options.CloseWindowAfterOpeningServiceLink, value => options.CloseWindowAfterOpeningServiceLink = value),
-                Button(Strings.TaskSettingsWindow_OCRHelp, () => URLHelpers.OpenURL(Links.DocsOCR))));
+                Check(Strings.TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink, () => options.CloseWindowAfterOpeningServiceLink, value => options.CloseWindowAfterOpeningServiceLink = value)));
     }
 
     private Control BuildFileNamingPage()
@@ -936,15 +932,18 @@ internal sealed class TaskSettingsPageBuilder
         return Page("tools-image-editor", Strings.TaskSettingsWindow_ImageEditor, AppIcons.Image,
             EnabledCard(_toolsOverride, Strings.TaskSettingsWindow_General,
                 Check(Strings.TaskSettingsWindow_RememberWindowState, () => options.RememberWindowState, value => options.RememberWindowState = value),
+                Check(Strings.TaskSettingsWindow_AutoSizeWindow, () => options.AutoSizeWindow, value => options.AutoSizeWindow = value),
                 Check(Strings.TaskSettingsWindow_ShowExitConfirmation, () => options.ShowExitConfirmation, value => options.ShowExitConfirmation = value),
                 Check(Strings.TaskSettingsWindow_ZoomToFitOnOpen, () => options.ZoomToFitOnOpen, value => options.ZoomToFitOnOpen = value),
                 Check(Strings.TaskSettingsWindow_QuickCrop, () => options.QuickCrop, value => options.QuickCrop = value),
+                Check(Strings.TaskSettingsWindow_RightClickDeletesShape, () => options.RightClickDeletesShape, value => options.RightClickDeletesShape = value),
                 Check(Strings.TaskSettingsWindow_AutoCloseEditorOnTask, () => options.AutoCloseEditorOnTask, value => options.AutoCloseEditorOnTask = value),
                 Check(Strings.TaskSettingsWindow_AutoCopyImageToClipboard, () => options.AutoCopyImageToClipboard, value => options.AutoCopyImageToClipboard = value),
                 Check(Strings.TaskSettingsWindow_ShowInsertImageDialog, () => options.ShowInsertImageDialog, value => options.ShowInsertImageDialog = value),
                 Check(Strings.TaskSettingsWindow_AutoExpandCanvas, () => options.AutoExpandCanvas, value => options.AutoExpandCanvas = value),
                 Row(Strings.TaskSettingsWindow_CanvasFillColor, CanvasFillColorPicker(options)),
                 Check(Strings.TaskSettingsWindow_ShowNotifications, () => options.ShowNotifications, value => options.ShowNotifications = value),
+                Check(Strings.TaskSettingsWindow_CompactImageEditorToolbar, () => options.CompactToolbar, value => options.CompactToolbar = value),
                 Button(Strings.TaskSettingsWindow_CustomizeToolbarWithEllipsis, () => _window.ShowImageEditorToolbarEditor(options))));
     }
 
@@ -1549,6 +1548,58 @@ internal sealed class TaskSettingsPageBuilder
 
     private static BoundValue<decimal?> NumericValue(decimal initial, Action<decimal?> setter) => new(initial, setter);
 
+    private sealed record ToastMonitorChoice(ToastWindowMonitor Monitor, string DeviceName);
+
+    private static ComboBox ToastMonitorCombo(TaskSettingsGeneral general)
+    {
+        List<(ToastMonitorChoice Choice, string Title)> choices =
+        [
+            (new(ToastWindowMonitor.ActiveMonitor, ""), ToastWindowMonitor.ActiveMonitor.GetLocalizedDescription()),
+            (new(ToastWindowMonitor.PrimaryMonitor, ""), ToastWindowMonitor.PrimaryMonitor.GetLocalizedDescription())
+        ];
+
+        // The primary monitor already has its own entry, so list only the other monitors.
+        IEnumerable<DesktopScreen> otherScreens = DesktopScreen.AllScreens
+            .Where(x => !x.Primary && !string.IsNullOrEmpty(x.DeviceName))
+            .OrderBy(x => GetMonitorNumber(x.DeviceName).PadLeft(4, '0'), StringComparer.Ordinal);
+
+        foreach (DesktopScreen screen in otherScreens)
+        {
+            DrawingRectangle bounds = screen.Bounds;
+            string name = string.IsNullOrEmpty(screen.DisplayName) ? screen.DeviceName : screen.DisplayName;
+            string title = string.Format(Strings.TaskSettingsWindow_ToastMonitorScreen0123, GetMonitorNumber(screen.DeviceName), name,
+                $"{bounds.Width}x{bounds.Height}", $"{bounds.X}, {bounds.Y}");
+            choices.Add((new(ToastWindowMonitor.SpecificMonitor, screen.DeviceName), title));
+        }
+
+        // Keep a saved monitor selectable while it is disconnected, so opening the settings does not discard it.
+        string savedDeviceName = general.ToastWindowMonitorDeviceName ?? "";
+        if (general.ToastWindowMonitor == ToastWindowMonitor.SpecificMonitor && savedDeviceName.Length > 0 &&
+            !choices.Any(x => string.Equals(x.Choice.DeviceName, savedDeviceName, StringComparison.OrdinalIgnoreCase)))
+        {
+            choices.Add((new(ToastWindowMonitor.SpecificMonitor, savedDeviceName),
+                string.Format(Strings.TaskSettingsWindow_ToastMonitorNotConnected0, GetMonitorNumber(savedDeviceName))));
+        }
+
+        ToastMonitorChoice current = choices.Select(x => x.Choice).FirstOrDefault(x => x.Monitor == general.ToastWindowMonitor &&
+            (x.Monitor != ToastWindowMonitor.SpecificMonitor || string.Equals(x.DeviceName, savedDeviceName, StringComparison.OrdinalIgnoreCase)))
+            ?? choices[0].Choice;
+        Dictionary<ToastMonitorChoice, string> titles = choices.ToDictionary(x => x.Choice, x => x.Title);
+
+        return ObjectCombo(choices.Select(x => x.Choice), () => current, value =>
+        {
+            general.ToastWindowMonitor = value.Monitor;
+            general.ToastWindowMonitorDeviceName = value.DeviceName;
+        }, value => titles[value]);
+    }
+
+    // \\.\DISPLAY2 -> 2
+    private static string GetMonitorNumber(string deviceName)
+    {
+        string digits = new(deviceName.Reverse().TakeWhile(char.IsDigit).Reverse().ToArray());
+        return digits.Length > 0 ? digits : deviceName;
+    }
+
     private static ComboBox EnumCombo<T>(Func<T> getter, Action<T> setter) where T : struct, Enum =>
         ObjectCombo(Enum.GetValues<T>(), getter, setter, value => ((Enum)(object)value).GetLocalizedDescription());
 
@@ -1965,6 +2016,17 @@ internal sealed class TaskSettingsPageBuilder
         {
             Source = value,
             Converter = invert ? InverseBooleanConverter.Instance : null
+        });
+    }
+
+    // Explains why a control is disabled. The tooltip only exists while the value that disables it is true.
+    private static void BindDisabledTip(Control control, BoundValue<bool> disabledWhen, string tooltip)
+    {
+        ToolTip.SetShowOnDisabled(control, true);
+        control.Bind(ToolTip.TipProperty, new Binding(nameof(BoundValue<bool>.Value))
+        {
+            Source = disabledWhen,
+            Converter = new FuncValueConverter<bool, string?>(value => value ? tooltip : null)
         });
     }
 

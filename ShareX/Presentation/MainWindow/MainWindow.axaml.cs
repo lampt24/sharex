@@ -34,6 +34,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using ShareX.AvaloniaUI.Controls;
 using ShareX.AvaloniaUI.Theming;
 using ShareX.HelpersLib;
@@ -77,17 +78,24 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private int _thumbnailDragVersion;
     private ThumbnailItemViewModel? _thumbnailDragSource;
     private ThumbnailItemViewModel? _thumbnailCombineTarget;
+    private ThumbnailItemViewModel? _hoverAnimationItem;
+    private int _thumbnailColumns = 1;
     private bool _suppressThumbnailClickAction;
     private bool _allowClose;
     private bool _disposed;
     private readonly List<ThumbnailItemViewModel> _selectionOrder = new();
     private ThumbnailItemViewModel? _selectionAnchor;
     private const int MinImagePreviewWidth = 100;
+    private const int MinImagePreviewHeight = 100;
+    // Animated previews are decoded at most this large, which is plenty for the pane and keeps playback cheap.
+    private const int MaxAnimatedImagePreviewSize = 1024;
     private string? _imagePreviewPath;
     private int _imagePreviewVersion;
     private bool _imagePreviewUpdatePending;
 
     internal ObservableCollection<ThumbnailItemViewModel> ThumbnailItems { get; } = new();
+    // ThumbnailItems split into rows of _thumbnailColumns for the thumbnail view.
+    internal ObservableCollection<ThumbnailRowViewModel> ThumbnailRows { get; } = new();
     internal ObservableCollection<HotkeyTipViewModel> HotkeyTips { get; } = new();
     public AvaloniaBitmap? TitleBarIcon { get; private set; }
     public bool IsEmpty => ThumbnailItems.Count == 0;
@@ -100,7 +108,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     // Keep room for the list when the window is smaller than when the width was saved.
     public int ImagePreviewWidth => Math.Clamp(ApplicationState.Settings.ImagePreviewWidth, MinImagePreviewWidth, MaxImagePreviewWidth);
     private int MaxImagePreviewWidth => Math.Max(MinImagePreviewWidth, (int)ThumbnailPanel.Bounds.Width - 200);
+    public int ImagePreviewHeight => Math.Clamp(ApplicationState.Settings.ImagePreviewHeight, MinImagePreviewHeight, MaxImagePreviewHeight);
+    private int MaxImagePreviewHeight => Math.Max(MinImagePreviewHeight, (int)ThumbnailPanel.Bounds.Height - 100);
+    public bool IsImagePreviewAtBottom => ApplicationState.Settings.ImagePreviewLocation == ImagePreviewLocation.Bottom;
+    // The pane spans the list's width when docked at the bottom and its height when docked at the side.
+    public double ImagePreviewPaneWidth => IsImagePreviewAtBottom ? double.NaN : ImagePreviewWidth;
+    public double ImagePreviewPaneHeight => IsImagePreviewAtBottom ? ImagePreviewHeight : double.NaN;
     public bool IsWindowMaximized => WindowState == Avalonia.Controls.WindowState.Maximized;
+
+    // Dropped while maximized so the caption buttons reach the screen edge.
+    private const double WindowFrameThickness = 1;
     public bool IsDarkTheme => ThemeManager.IsDarkTheme;
     public string ThemeToggleText => IsDarkTheme
         ? Strings.ApplicationSettingsWindow_Dark
@@ -122,8 +139,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         UpdateTitleBarIcon();
         TaskListColumns.Load(ApplicationState.Settings.TaskListViewColumnWidths);
         DataContext = this;
-        ThumbnailPanel.SizeChanged += (_, _) => OnPropertyChanged(nameof(ImagePreviewWidth));
+        ThumbnailPanel.SizeChanged += (_, _) => NotifyImagePreviewLayoutChanged();
         ScheduleImagePreviewUpdate();
+        ThumbnailItemViewModel.RenderScaling = RenderScaling;
+        ScalingChanged += OnScalingChanged;
 
         _trayIconService.RightButtonDown += OnTrayIconRightButtonDown;
         _trayIconService.RightButtonUp += OnTrayIconRightButtonUp;
@@ -132,6 +151,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ConfigureWindowHeightFromNavigation();
         RestoreWindowBounds();
         RefreshHotkeyTips();
+
+        ThumbnailItems.CollectionChanged += (_, _) => UpdateThumbnailRows();
 
         foreach (WorkerTask task in TaskManager.Tasks)
         {
@@ -150,8 +171,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         PositionChanged += (_, _) => SaveWindowBounds();
         Resized += (_, _) => SaveWindowBounds();
         KeyDown += OnWindowKeyDown;
+        ThumbnailPanel.AddHandler(KeyDownEvent, OnThumbnailPanelKeyDown, RoutingStrategies.Tunnel);
 
         Dispatcher.UIThread.Post(WarmUpTrayMenu, DispatcherPriority.Background);
+        DispatcherTimer.RunOnce(() => Dispatcher.UIThread.Post(WarmUpRegionCapture, DispatcherPriority.ApplicationIdle),
+            TimeSpan.FromSeconds(2));
     }
 
     public void ShowAndActivate()
@@ -166,6 +190,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         if (!IsVisible)
         {
+            // Sleep or a display change can leave the hidden window where no monitor is anymore.
+            if (!IsOnScreen(Position))
+            {
+                CenterOnActiveScreen();
+            }
+
             Show();
         }
 
@@ -265,6 +295,32 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    // The first region capture after startup used to open several hundred ms slower than later ones because of
+    // JIT, XAML loading, templates, icons and font enumeration. Pay that once while the app is idle instead.
+    private void WarmUpRegionCapture()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        long start = System.Diagnostics.Stopwatch.GetTimestamp();
+
+        try
+        {
+            CaptureHelpers.GetScreenBounds();
+            WindowsImageInterop.Capture(new System.Drawing.Rectangle(0, 0, 1, 1))?.Dispose();
+        }
+        catch (Exception e)
+        {
+            DebugHelper.WriteException(e, "Screen capture warm-up failed.");
+        }
+
+        ScreenCaptureLib.Presentation.RegionCapture.RegionCaptureIntegration.WarmUp();
+
+        DebugHelper.WriteLine($"Region capture warm-up: {System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds:0} ms");
+    }
+
     private void WarmUpTrayMenu()
     {
         if (_disposed)
@@ -335,8 +391,75 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             item.RefreshSettings();
         }
 
+        UpdateThumbnailColumns();
         NotifyTaskViewModeChanged();
         NotifyTaskCollectionChanged();
+    }
+
+    private void OnScalingChanged(object? sender, EventArgs e)
+    {
+        ThumbnailItemViewModel.RenderScaling = RenderScaling;
+        UpdateThumbnailColumns();
+
+        foreach (ThumbnailItemViewModel item in ThumbnailItems)
+        {
+            item.Refresh();
+        }
+    }
+
+    private void OnThumbnailListSizeChanged(object? sender, SizeChangedEventArgs e) => UpdateThumbnailColumns();
+
+    private void UpdateThumbnailColumns()
+    {
+        double availableWidth = ThumbnailList.Bounds.Width;
+
+        if (availableWidth <= 0)
+        {
+            return;
+        }
+
+        // The card's width plus the Border.thumbnail-card style's 4 px margin, 1 px border and 4 px padding on both sides,
+        // each rounded to device pixels as layout rounding does, so the last card of a row is never cut off.
+        double scaling = RenderScaling > 0 ? RenderScaling : 1;
+        double Round(double value) => Math.Round(value * scaling) / scaling;
+        double cardWidth = Round(ThumbnailItemViewModel.ThumbnailWidth) + 2 * (Round(4) + Round(1) + Round(4));
+        int columns = Math.Max(1, (int)Math.Floor((availableWidth + 0.001) / cardWidth));
+
+        if (columns != _thumbnailColumns)
+        {
+            _thumbnailColumns = columns;
+            UpdateThumbnailRows();
+        }
+    }
+
+    private void UpdateThumbnailRows()
+    {
+        int columns = _thumbnailColumns;
+        int rowCount = (ThumbnailItems.Count + columns - 1) / columns;
+
+        while (ThumbnailRows.Count > rowCount)
+        {
+            ThumbnailRows.RemoveAt(ThumbnailRows.Count - 1);
+        }
+
+        while (ThumbnailRows.Count < rowCount)
+        {
+            ThumbnailRows.Add(new ThumbnailRowViewModel());
+        }
+
+        List<ThumbnailItemViewModel> rowItems = new(columns);
+
+        for (int row = 0; row < rowCount; row++)
+        {
+            rowItems.Clear();
+
+            for (int i = row * columns; i < Math.Min((row + 1) * columns, ThumbnailItems.Count); i++)
+            {
+                rowItems.Add(ThumbnailItems[i]);
+            }
+
+            ThumbnailRows[row].SetItems(rowItems);
+        }
     }
 
     private void NotifyTaskViewModeChanged()
@@ -344,7 +467,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         OnPropertyChanged(nameof(IsListView));
         OnPropertyChanged(nameof(IsThumbnailView));
         OnPropertyChanged(nameof(ShowListColumns));
+        NotifyImagePreviewLayoutChanged();
         ScheduleImagePreviewUpdate();
+    }
+
+    private void NotifyImagePreviewLayoutChanged()
+    {
+        OnPropertyChanged(nameof(IsImagePreviewAtBottom));
+        OnPropertyChanged(nameof(ImagePreviewPaneWidth));
+        OnPropertyChanged(nameof(ImagePreviewPaneHeight));
     }
 
     private void ScheduleImagePreviewUpdate()
@@ -405,6 +536,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async Task LoadImagePreviewAsync(int version, string filePath)
     {
+        // ShareX 21 played animated GIFs in the preview, so show each frame in turn until another file is selected.
+        // Frames nobody can see aren't decoded while ShareX is in the tray or minimized.
+        if (AnimatedImagePreview.CanBeAnimated(filePath) && await AnimatedImagePreview.PlayAsync(filePath, MaxAnimatedImagePreviewSize,
+            () => version == _imagePreviewVersion && !_disposed,
+            SetImagePreview,
+            () => !IsVisible || WindowState == Avalonia.Controls.WindowState.Minimized))
+        {
+            return;
+        }
+
         AvaloniaBitmap? bitmap = await Task.Run(() =>
         {
             try
@@ -461,9 +602,17 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void OnImagePreviewResizerDragDelta(object? sender, VectorEventArgs e)
     {
-        // The handle is on the pane's left edge, so dragging left widens it.
-        ApplicationState.Settings.ImagePreviewWidth = Math.Clamp(ImagePreviewWidth - (int)Math.Round(e.Vector.X), MinImagePreviewWidth, MaxImagePreviewWidth);
-        OnPropertyChanged(nameof(ImagePreviewWidth));
+        // The handle is on the pane's left or top edge, so dragging left or up grows it.
+        if (IsImagePreviewAtBottom)
+        {
+            ApplicationState.Settings.ImagePreviewHeight = Math.Clamp(ImagePreviewHeight - (int)Math.Round(e.Vector.Y), MinImagePreviewHeight, MaxImagePreviewHeight);
+        }
+        else
+        {
+            ApplicationState.Settings.ImagePreviewWidth = Math.Clamp(ImagePreviewWidth - (int)Math.Round(e.Vector.X), MinImagePreviewWidth, MaxImagePreviewWidth);
+        }
+
+        NotifyImagePreviewLayoutChanged();
         e.Handled = true;
     }
 
@@ -482,7 +631,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private MainMenuEntry CreateSwitchTaskViewModeItem() => IsListView
         ? Item(Strings.MainWindow_SwitchToThumbnailView, AppIcons.Grid, SwitchTaskViewMode)
-        : Item(Strings.MainWindow_SwitchToListView, AppIcons.Rows, SwitchTaskViewMode);
+        : Item(Strings.MainWindow_SwitchToListView, AppIcons.ListView, SwitchTaskViewMode);
 
     private string ClearTasksText => IsListView ? Strings.MainWindow_ClearTaskList : Strings.MainWindow_ClearThumbnailView;
 
@@ -545,7 +694,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         double navigationHeight = Math.Ceiling(NavigationPanel.DesiredSize.Height);
         double titleBarHeight = Math.Ceiling(TitleBar.DesiredSize.Height);
-        double frameHeight = WindowFrame.BorderThickness.Top + WindowFrame.BorderThickness.Bottom;
+        double frameHeight = WindowFrameThickness * 2;
         double windowHeight = navigationHeight + titleBarHeight + frameHeight;
 
         if (windowHeight <= 0 || double.IsNaN(windowHeight) || double.IsInfinity(windowHeight))
@@ -1128,11 +1277,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return header;
         }
 
-        Run accentRun = new()
-        {
-            Text = accentText,
-            Foreground = this.FindResource("ShareX.Brush.Accent.Start") as IBrush
-        };
+        Run accentRun = new() { Text = accentText };
+        // The menu background is a theme surface, so this uses the surface accent color and follows theme and
+        // accent changes while the menu is open.
+        accentRun.Bind(Run.ForegroundProperty, this.GetResourceObservable("ShareX.Brush.Accent.Text"));
         InlineCollection inlines = new();
         inlines.Add(header[..accentIndex]);
         inlines.Add(accentRun);
@@ -1416,6 +1564,41 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ClearSelection();
         SetSelected(selected, true);
         _selectionAnchor = selected;
+    }
+
+    private void OnThumbnailPreviewPointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is Control { DataContext: ThumbnailItemViewModel item })
+        {
+            _hoverAnimationItem?.StopHoverAnimation();
+            _hoverAnimationItem = item;
+            item.StartHoverAnimation();
+        }
+    }
+
+    private void OnThumbnailPreviewPointerExited(object? sender, PointerEventArgs e)
+    {
+        if (sender is Control { DataContext: ThumbnailItemViewModel item })
+        {
+            item.StopHoverAnimation();
+
+            if (ReferenceEquals(_hoverAnimationItem, item))
+            {
+                _hoverAnimationItem = null;
+            }
+        }
+    }
+
+    // A card scrolled out of view or moved to another row is removed without a pointer exit, so stop its animation here.
+    private void OnThumbnailPreviewDetached(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        object? dataContext = (sender as Control)?.DataContext;
+
+        if (_hoverAnimationItem != null && (dataContext == null || ReferenceEquals(dataContext, _hoverAnimationItem)))
+        {
+            _hoverAnimationItem.StopHoverAnimation();
+            _hoverAnimationItem = null;
+        }
     }
 
     private void OnThumbnailPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -1742,6 +1925,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 new KeyGesture(Key.E, KeyModifiers.Control)),
             Item(Strings.MainWindow_EditImageInPhotoEditor, AppIcons.Layers, _uploadInfoManager.EditImageInPhotoEditor,
                 hasSelection && !isWorking && statuses.Any(x => x.IsImageFile)),
+            Item(Strings.MainWindow_EditImageInPixelEditor, AppIcons.PixelEditor, _uploadInfoManager.EditImageInPixelEditor,
+                hasSelection && !isWorking && statuses.Any(x => x.IsImageFile)),
             Item(Strings.MainWindow_ResizeImage, AppIcons.Resize, _uploadInfoManager.ResizeImages,
                 hasSelection && !isWorking && statuses.Any(x => x.IsImageFile)),
             Item(Strings.MainWindow_TrimVideo, AppIcons.Scissors, _uploadInfoManager.TrimVideo,
@@ -1884,14 +2069,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private IReadOnlyList<MainMenuEntry> BuildCombineImagesMenu() => new List<MainMenuEntry>
     {
-            Item(Strings.MainWindow_Horizontally, AppIcons.Rows, () => _uploadInfoManager.CombineImages(ImageOrientation.Horizontal)),
-            Item(Strings.MainWindow_Vertically, AppIcons.Columns, () => _uploadInfoManager.CombineImages(ImageOrientation.Vertical))
+            Item(Strings.MainWindow_Horizontally, AppIcons.Columns, () => _uploadInfoManager.CombineImages(ImageOrientation.Horizontal)),
+            Item(Strings.MainWindow_Vertically, AppIcons.Rows, () => _uploadInfoManager.CombineImages(ImageOrientation.Vertical))
     };
 
     private void RemoveSelectedTasks()
     {
         foreach (WorkerTask task in GetSelectedItems().Select(x => x.Task).ToArray())
         {
+            TaskManager.RecentManager.Remove(task);
             TaskManager.Remove(task);
         }
     }
@@ -1965,6 +2151,35 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         TaskManager.RecentManager.Clear();
+    }
+
+    // Handles arrow keys before the scroll viewer around the tasks uses them for scrolling.
+    private void OnThumbnailPanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Control) && !e.KeyModifiers.HasFlag(KeyModifiers.Alt) &&
+            TryMoveListSelection(e.Key, e.KeyModifiers.HasFlag(KeyModifiers.Shift)))
+        {
+            e.Handled = true;
+        }
+    }
+
+    private void OnThumbnailPanelGotFocus(object? sender, FocusChangedEventArgs e)
+    {
+        ItemsControl list = IsListView ? TaskList : ThumbnailList;
+        if (e.Source != ThumbnailPanel || e.NavigationMethod != NavigationMethod.Tab || ThumbnailItems.Count == 0)
+        {
+            return;
+        }
+
+        ThumbnailItemViewModel item = _selectionOrder.LastOrDefault(x => x.IsSelected) ?? ThumbnailItems[0];
+        if (!item.IsSelected)
+        {
+            SelectOnly(item);
+        }
+
+        // The item's card only exists while it is in view.
+        ScrollTaskIntoView(list, ThumbnailItems.IndexOf(item));
+        FocusTaskItem(list, item);
     }
 
     private void OnMainContentPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -2052,10 +2267,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         int count = ThumbnailItems.Count;
 
-        if (count == 0 || !TaskList.IsEffectivelyVisible || !ThumbnailPanel.IsKeyboardFocusWithin)
+        ItemsControl list = IsListView ? TaskList : ThumbnailList;
+
+        if (count == 0 || !ThumbnailPanel.IsKeyboardFocusWithin)
         {
             return false;
         }
+
+        bool isThumbnailView = list == ThumbnailList;
 
         ThumbnailItemViewModel? focused = _selectionOrder.LastOrDefault(x => x.IsSelected);
         int current = focused == null ? -1 : ThumbnailItems.IndexOf(focused);
@@ -2064,6 +2283,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             Key.Up => current < 0 ? count - 1 : current - 1,
             Key.Down => current + 1,
+            Key.Left when isThumbnailView => current < 0 ? count - 1 : current - 1,
+            Key.Right when isThumbnailView => current + 1,
             Key.Home => 0,
             Key.End => count - 1,
             _ => int.MinValue
@@ -2098,8 +2319,26 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             SelectOnly(item);
         }
 
-        TaskList.ScrollIntoView(target);
+        ScrollTaskIntoView(list, target);
+        FocusTaskItem(list, item);
         return true;
+    }
+
+    // The thumbnail view lists rows of thumbnails, so it scrolls to the row that holds the task.
+    private void ScrollTaskIntoView(ItemsControl list, int index)
+    {
+        list.ScrollIntoView(list == ThumbnailList ? index / _thumbnailColumns : index);
+    }
+
+    // Moves keyboard focus onto the selected row or thumbnail, so screen readers announce its file name.
+    private static void FocusTaskItem(ItemsControl list, ThumbnailItemViewModel item)
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            TaskTile? tile = list.GetVisualDescendants().OfType<TaskTile>()
+                .FirstOrDefault(x => x.IsEffectivelyVisible && ReferenceEquals(x.DataContext, item));
+            tile?.Focus(NavigationMethod.Directional);
+        }, DispatcherPriority.Loaded);
     }
 
     private void OnDragEnter(object? sender, DragEventArgs e) => UpdateDropOverlay(e);
@@ -2396,11 +2635,32 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         DrawingPoint savedPosition = ApplicationState.Settings.MainFormPosition;
-        if (ApplicationState.Settings.RememberMainFormPosition && !savedPosition.IsEmpty)
+        if (ApplicationState.Settings.RememberMainFormPosition && !savedPosition.IsEmpty &&
+            IsOnScreen(new PixelPoint(savedPosition.X, savedPosition.Y)))
         {
             Position = new PixelPoint(savedPosition.X, savedPosition.Y);
             WindowStartupLocation = WindowStartupLocation.Manual;
         }
+    }
+
+    private bool IsOnScreen(PixelPoint position)
+    {
+        PixelRect bounds = new(position, PixelSize.FromSize(new Size(Width, Height), DesktopScaling));
+        return Screens.All.Any(screen => screen.WorkingArea.Intersects(bounds));
+    }
+
+    private void CenterOnActiveScreen()
+    {
+        DrawingPoint cursorPosition = CaptureHelpers.GetCursorPosition();
+        Avalonia.Platform.Screen? screen = Screens.ScreenFromPoint(new PixelPoint(cursorPosition.X, cursorPosition.Y)) ?? Screens.Primary;
+        if (screen == null)
+        {
+            return;
+        }
+
+        PixelRect workingArea = screen.WorkingArea;
+        PixelSize size = PixelSize.FromSize(new Size(Width, Height), screen.Scaling);
+        Position = new PixelPoint(workingArea.X + (workingArea.Width - size.Width) / 2, workingArea.Y + (workingArea.Height - size.Height) / 2);
     }
 
     private void SaveWindowBounds()
@@ -2434,6 +2694,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         if (change.Property == WindowStateProperty)
         {
             OnPropertyChanged(nameof(IsWindowMaximized));
+            WindowFrame.BorderThickness = new Thickness(IsWindowMaximized ? 0 : WindowFrameThickness);
         }
         else if (change.Property == IconProperty)
         {
